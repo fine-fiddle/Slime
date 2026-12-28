@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>The slime encyclopedia</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193833;--link:#006951;--paper:#fffef9;--edge:#d9e2d9;--mint:#def5db;--muted:#486860;scroll-padding-top:22px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 system-ui,sans-serif}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.16em;text-decoration-color:#79b3a2}
+a:hover{color:#9b3a23;text-decoration-color:currentColor}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #c65619;outline-offset:3px}
+aside{position:fixed;inset:0 auto 0 0;width:292px;background:#f3f7ef;padding:30px 22px;border-right:1px solid var(--edge);overflow:auto;z-index:3}
+.brand{display:flex;align-items:center;gap:13px;font:bold 24px/1.12 Georgia,serif;letter-spacing:-.6px;color:var(--ink);text-decoration:none;margin:0 4px 26px}
+.brand a{color:inherit;text-decoration:none}
+.mascot{display:grid;place-items:center;flex:none;border-radius:50%}
+.mascot svg{width:49px;height:50px;display:block}
+.mascot:is(:hover,:focus-visible) circle:last-child{transform-origin:35px 26px;transform:scale(1.4,.3)}
+.mascot:is(:hover,:focus-visible) svg{transform:rotate(-10deg)}
+.vol,b,small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+b{margin-right:13px;letter-spacing:0}
+nav a,#hits a{display:block;padding:9px 10px;border-radius:8px;color:var(--ink);line-height:1.45;font-size:15px;font-weight:570;text-decoration:none}
+nav a:hover,#hits a:hover{background:#e4ecdf}
+nav a[aria-current=true]{background:#d4f2d6;color:#00513b}
+small{display:block;margin:25px 10px 8px}
+input{background:var(--paper);border:1px solid #9bb6aa;width:100%;padding:11px 12px;border-radius:9px;font-size:16px;color:var(--ink)}
+#hits a span{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+#hits{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+#toggle{display:none}
+main{margin-left:292px;padding:0 clamp(25px,5.5vw,110px) 80px}
+article{max-width:850px;margin:auto;padding:52px 0 32px;border-bottom:2px solid var(--ink)}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(40px,4.6vw,68px);letter-spacing:-.045em;margin:.22em 0 .44em}
+h2{font-size:clamp(30px,3vw,41px);letter-spacing:-.025em;margin:1.4em 0 .5em;padding-top:.65em;border-top:1px solid var(--edge)}
+h3{font-size:23px;margin:1.7em 0 .7em;letter-spacing:-.02em}
+h2:target,h3:target{background:linear-gradient(transparent 60%,#d9f6d8 60%)}
+#README h1+p{font:21px/1.52 Georgia,serif;color:#34514a}
+img{display:block;width:100%;height:auto}
+blockquote{background:#fff3da;border-left:4px solid #cb772e;border-radius:0 10px 10px 0;font-size:16px;margin:24px 0;padding:16px 21px}
+blockquote p{margin:0}
+li{margin-bottom:.6em}
+ol,ul{padding-left:1.48em}
+.wrap{overflow:auto;margin:22px 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+th{background:#17453d;color:#fff;text-align:left}
+th,td{padding:12px 13px;vertical-align:top}
+td{border-bottom:1px solid var(--edge)}
+tr:nth-child(even){background:#f5f8f2}
+td:first-child{font-weight:550}
+.outline{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0}
+.outline a{background:#eaf4e8;padding:5px 10px;border-radius:6px;font-size:14px;text-decoration:none}
+#README .wrap:last-of-type td:first-child{white-space:nowrap}
+#README .wrap:last-of-type td{line-height:1.9}
+@media(max-width:900px){
+:root{scroll-padding-top:72px}
+aside{inset:0 0 auto 0;width:auto;border-right:0;border-bottom:1px solid var(--edge);padding:9px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:0;max-height:88vh}
+.brand{font-size:19px;margin:0;gap:7px}
+.brand br{display:none}
+.mascot{width:42px;height:42px}
+.mascot svg{height:37px;width:35px}
+@media(max-width:350px){.brand{font-size:17px;gap:4px}}
+#toggle{display:block;margin-left:auto;border:1px solid #8daaa0;background:var(--paper);border-radius:7px;padding:8px;font-size:14px;color:var(--ink)}
+aside:not(.open) #panel{display:none}
+#panel{width:100%;padding:12px 0}
+main{margin:0;padding:55px 5% 30px}
+article{padding:29px 0}
+body{font-size:16px}
+#README h1+p{font-size:19px}
+th,td{padding:9px;font-size:14px;overflow-wrap:anywhere}
+table:has(th:nth-child(5)){min-width:520px}
+#kitchen table:has(th:nth-child(4)) :is(td,th){padding:7px 4px;font-size:13px}
+#README img,#science img{width:100%}
+}
+@media print{aside,.outline{display:none}article{break-before:page;padding:0;border:0}article:first-child{break-before:auto}main{margin:0;padding:0}body,td,th{font-size:10pt}th{color:#111}h1,h2,h3{break-after:avoid}tr,blockquote,img{break-inside:avoid}.wrap{overflow:visible}}
+</style></head>
+<body>
+<aside>
+<div class="brand">
+<a class="mascot" href="original.html" aria-label="Visit the original Slime site" title="Psst… remember the original?">
+<svg aria-hidden="true" viewBox="0 0 54 54"><path d="M5 36C-3 18 12 0 29 5Q44 7 46 24C48 33 56 35 51 43C48 50 39 50 32 46Q27 42 19 47Q8 52 5 36" fill="#65dd94" stroke="#183c34" stroke-width="2.5"/><ellipse cx="16" cy="17" rx="7" ry="3" transform="rotate(-36 16 17)" fill="white"/><g fill="#183c34"><circle cx="22" cy="26" r="2.4"/><circle cx="35" cy="26" r="2.4"/></g><path d="M23 33Q29 38 34 33" stroke="#183c34" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+</a>
+<a href="#README">Slime <br>encyclopedia</a>
+</div>
+<button id="toggle" aria-controls="panel" aria-expanded="false">Find &amp; menu</button>
+<div id="panel"><input type="search" aria-label="Search the encyclopedia" id="search" placeholder="Search all chapters">
+<div id="hits" hidden></div>
+<nav><small>Chapters</small>
+NAVLINKS
+<small>Quick links</small>
+<a href="#README--slime-name-index">A–Z index</a>
+<a href="#science--ingredient-guide">Ingredient guide</a>
+<a href="#glue--troubleshooting">Fix a batch</a>
+<a href="#safety--if-something-goes-wrong">First aid</a></nav></div></aside>
+<main>CHAPTERS</main>
+<script>
+const $ = s=>document.querySelector(s), search=$('#search'), hits=$('#hits'), nav=$('nav'), side=$('aside'), toggle=$('#toggle')
+const openMenu=state=>{side.classList.toggle('open',state);toggle.setAttribute('aria-expanded',String(state))}
+toggle.onclick=()=>{openMenu(!side.classList.contains('open'));if(side.classList.contains('open'))search.focus()}
+const articles=[...document.querySelectorAll('article')]
+const records=[]
+for(const article of articles){
+ let record
+ for(const node of article.children){
+  if(node.matches('h1,h2,h3')){
+   record={title:node.innerText,chapter:article.querySelector('h1').innerText,id:node.id,body:''}
+   records.push(record)
+  }else if(record&&!node.matches('.outline'))record.body+=' '+node.textContent.trim()
+ }
+}
+for(const a of document.querySelectorAll('#README .wrap:last-of-type a')){
+ let r=records.find(v=>'#'+v.id===a.hash)
+ if(r)r.aliases=(r.aliases||'')+' '+a.textContent
+}
+function render(){
+ const q=search.value.trim().toLowerCase()
+ hits.hidden=!q;nav.hidden=!!q;hits.replaceChildren()
+ if(!q)return
+ const match=[]
+ for(const r of records){
+  const title=r.title.toLowerCase(), priority=(title+' '+(r.aliases||'')).toLowerCase()
+  const text=r.body.toLowerCase()
+  let rank=title===q?0:title.includes(q)?1:priority.includes(q)?2:text.includes(q)?3:4
+  if(rank===4&&!q.split(/\s+/).every(w=>(priority+' '+text).includes(w)))continue
+  match.push({...r,rank})
+ }
+ const status=document.createElement('small')
+ status.textContent=match.length===1?'1 section':match.length+' sections'
+ status.setAttribute('role','status')
+ hits.append(status)
+ for(const r of match.sort((a,b)=>a.rank-b.rank)){
+  const a=document.createElement('a')
+  a.href='#'+r.id;a.textContent=r.title
+  const span=document.createElement('span')
+  if(r.title!==r.chapter){span.textContent=r.chapter;a.append(span)}
+  hits.append(a)
+ }
+ if(!match.length)hits.append('Try a shorter name or ingredient.')
+ side.scrollTop=0
+}
+search.oninput=render
+search.onkeydown=e=>{if(e.key==='Enter')hits.querySelector('a')?.click()}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){search.value='';render();openMenu(false);search.blur()}
+ if(e.key==='/'&&e.target!==search){e.preventDefault();openMenu(true);search.focus()}
+})
+document.addEventListener('click',e=>{
+ if(!side.contains(e.target)||e.target.closest('a'))openMenu(false)
+ if(e.target.closest('aside a')){search.value='';render();side.scrollTop=0}
+})
+function track(){
+ const current=articles.filter(a=>a.getBoundingClientRect().top<100).pop()||articles[0]
+ for(const a of nav.querySelectorAll('a'))a.setAttribute('aria-current',String(a.hash==='#'+current.id))
+}
+window.addEventListener('scroll',track,{passive:true});track()
+</script>
+</body></html>
