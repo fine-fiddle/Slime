@@ -56,6 +56,13 @@ const records = [
     "path": "recipes/galaxy-slime.html"
   },
   {
+    "title": "Salt dough",
+    "chapter": "Recipe",
+    "aliases": "classic salt dough, saltdough, salto, play dough, playdough, flour clay, salt dough fossils, salt dough ornaments",
+    "body": "wheat flour, table salt, water Firm, holds a detailed imprint",
+    "path": "recipes/salt-dough.html"
+  },
+  {
     "title": "Agar fluid gel",
     "chapter": "Recipe",
     "aliases": "blended agar, spreadable agar",
@@ -196,6 +203,13 @@ const records = [
     "path": "recipes/contact-solution-slime.html"
   },
   {
+    "title": "Cooked play dough",
+    "chapter": "Recipe",
+    "aliases": "cooked salt dough, saltdough, salto, stovetop playdough, cream of tartar dough",
+    "body": "wheat flour, table salt, cream of tartar, vegetable oil, water Smooth and springy, rolls into ropes",
+    "path": "recipes/cooked-play-dough.html"
+  },
+  {
     "title": "Cooked starch goo",
     "chapter": "Recipe",
     "aliases": "cornstarch paste, cooked cornflour slime",
@@ -208,6 +222,13 @@ const records = [
     "aliases": "cornstarch and glue slime, glue putty",
     "body": "school glue, cornstarch Moldable, short pull",
     "path": "recipes/cornstarch-glue-dough.html"
+  },
+  {
+    "title": "Cornstarch salt clay",
+    "chapter": "Recipe",
+    "aliases": "cornstarch salt dough, cornflour salt dough, saltdough, salto, play dough, playdough, salt ceramic, flourless salt dough",
+    "body": "cornstarch, table salt, water Thick cooked clay, dries firm",
+    "path": "recipes/cornstarch-salt-clay.html"
   },
   {
     "title": "DIY clay slime",
@@ -455,6 +476,13 @@ const records = [
     "path": "recipes/microfloam-swirl.html"
   },
   {
+    "title": "No-cook play dough",
+    "chapter": "Recipe",
+    "aliases": "soft salt dough, saltdough, salto, cold play dough, no cook playdough, oil dough",
+    "body": "wheat flour, table salt, vegetable oil, water Soft, easy to pinch and roll",
+    "path": "recipes/no-cook-play-dough.html"
+  },
+  {
     "title": "Pearl slime",
     "chapter": "Recipe",
     "aliases": "pearlescent slime",
@@ -488,6 +516,20 @@ const records = [
     "aliases": "unicorn slime",
     "body": "white glue slime, food coloring Bright, striped ribbons",
     "path": "recipes/rainbow-slime.html"
+  },
+  {
+    "title": "Rice flour play dough",
+    "chapter": "Recipe",
+    "aliases": "rice flour salt dough, saltdough, salto, rice playdough, wheat free play dough",
+    "body": "rice flour, table salt, cream of tartar, vegetable oil, water Soft, less stretchy than wheat dough",
+    "path": "recipes/rice-flour-play-dough.html"
+  },
+  {
+    "title": "Salt dough with cornstarch",
+    "chapter": "Recipe",
+    "aliases": "flour and cornstarch salt dough, saltdough, salto, play dough, playdough, cornflour salt dough, air dry clay",
+    "body": "wheat flour, table salt, cornstarch, rice flour, water, vegetable oil Fine detail for thin shapes",
+    "path": "recipes/salt-dough-with-cornstarch.html"
   },
   {
     "title": "Sand slime",
@@ -639,21 +681,21 @@ const records = [
   {
     "title": "Find a chapter",
     "chapter": "About this guide",
-    "body": "If you want to… Open Mix a stretchy base, identify an activator or fix a rubbery batch Glue slime and activators Tell butter from slay, make cloud drizzle or choose a crunch Field guide to slime textures Use starch, seeds, fiber, gelatin or candy Oobleck and kitchen slimes Make a liquid with a skin, a springy jelly or a self-siphoning stream Gums, gels and movie goo Investigate shampoo recipes, soft dough, foam and clean mud Soap slimes and soft doughs Layer colors, trap bubbles or explore glow and magnets Color, light, sound and motion Follow a toy from a patent or mixing tank to the shelf Commercial slimes and bouncing putties Look up an ingredient or measure stretch and spread How slime behaves Check a hazard, store a batch or deal with a splash Safety and first aid",
+    "body": "If you want to… Open Mix a stretchy base, identify an activator or fix a rubbery batch Glue slime and activators Tell butter from slay, make cloud drizzle or choose a crunch Field guide to slime textures Use flour, salt, starch, seeds, fiber, gelatin or candy Oobleck and kitchen slimes Make a liquid with a skin, a springy jelly or a self-siphoning stream Gums, gels and movie goo Investigate shampoo recipes, soft dough, foam and clean mud Soap slimes and soft doughs Layer colors, trap bubbles or explore glow and magnets Color, light, sound and motion Follow a toy from a patent or mixing tank to the shelf Commercial slimes and bouncing putties Look up an ingredient or measure stretch and spread How slime behaves Check a hazard, store a batch or deal with a splash Safety and first aid",
     "path": "guide/about.html#find-a-chapter",
     "legacy": "README--find-a-chapter"
   },
   {
     "title": "Choose by ingredients",
     "chapter": "About this guide",
-    "body": "You have Try this first What to expect Cornstarch and water Cold oobleck or cooked goo A puddle that resists a tap or a smooth paste that holds a trail Washable school glue and a compatible activator Pick one activation method A gel that lifts together and stretches into a film School glue and dry cornstarch Glue dough Short, moldable putty without an added borate activator Chia, basil or flaxseed Seed gels Speckled, slippery ribbons Xanthan gum and starch Seedless starch putty A soft, cohesive heap Guar gum Hydrated and cross-linked guar Pourable ooze or the chemistry of the original Mattel toy Sodium alginate and calcium chloride Alginate worms A skin around a liquid core Finished slime Clay , instant snow or beads A spread, a drizzle or a crackle Reading a slime name. A clear galaxy bingsu has a transparent base , a swirled color effect and hollow plastic pieces . Each changes a different property. Makers combine these features freely, so the guide groups related names and gives ways to identify them by feel. Names and product formulas vary between shops. Reading a recipe. Unless otherwise specified, use level US measures. One cup is about 240 mL, a tablespoon (tbsp) 15 mL and a teaspoon (tsp) 5 mL. Fluid ounces measure volume. Grams measure mass. Check whether amounts refer to liquid glue, finished slime, dry powder or hydrated material. Follow the recipe's endpoint before adding more. Fix a batch · Sticky, runny, stringy or stiff · Snow residue, clay tears or bead fallout · Oobleck that splashes or crumbles · Storage and disposal",
+    "body": "You have Try this first What to expect Table salt and flour or cornstarch Salt dough and play dough Soft coils to reshape or firm clay for impressions Cornstarch and water Cold oobleck or cooked goo A puddle that resists a tap or a smooth paste that holds a trail Washable school glue and a compatible activator Pick one activation method A gel that lifts together and stretches into a film School glue and dry cornstarch Glue dough Short, moldable putty without an added borate activator Chia, basil or flaxseed Seed gels Speckled, slippery ribbons Xanthan gum and starch Seedless starch putty A soft, cohesive heap Guar gum Hydrated and cross-linked guar Pourable ooze or the chemistry of the original Mattel toy Sodium alginate and calcium chloride Alginate worms A skin around a liquid core Finished slime Clay , instant snow or beads A spread, a drizzle or a crackle Reading a slime name. A clear galaxy bingsu has a transparent base , a swirled color effect and hollow plastic pieces . Each changes a different property. Makers combine these features freely, so the guide groups related names and gives ways to identify them by feel. Names and product formulas vary between shops. Reading a recipe. Unless otherwise specified, use level US measures. One cup is about 240 mL, a tablespoon (tbsp) 15 mL and a teaspoon (tsp) 5 mL. Fluid ounces measure volume. Grams measure mass. Check whether amounts refer to liquid glue, finished slime, dry powder or hydrated material. Follow the recipe's endpoint before adding more. Fix a batch · Sticky, runny, stringy or stiff · Snow residue, clay tears or bead fallout · Oobleck that splashes or crumbles · Storage and disposal",
     "path": "guide/about.html#choose-by-ingredients",
     "legacy": "README--choose-by-ingredients"
   },
   {
     "title": "Slime name index",
     "chapter": "About this guide",
-    "body": "Initial Names and related materials A Agar fluid gel · Agar jelly · Alginate worms and blobs · Arrowroot oobleck · Avalanche slime B Basil seed slime · Bingsu slime · Block bead slime · Boba beads · Boba gel · Bubble pop slime · Butter slime · Butter × snow fizz C Candy · Carrageenan · Chew · Chia seed gel · Chia seed slime · Classic white slime · Clay-free butter slime · Clean mud · Clear contact solution slime · Clear slime · Cloud cream slime · Cloud dough slime · Cloud over clear · Cloud slime · Coated · Color-changing · Condensed milk slime · Conditioner dough · Contact solution slime · Cooked starch goo · Cornstarch glue dough · Crunchy · Crystal slime D DIY clay slime · DIY topping kit · Duos E Ecto-Plazm · “Edible” slime F Factory-made wet slime · Fake snot · Fiber · Fimo crunch · Fishbowl slime · Fizzing oobleck · Flaxseed slime · Floam · Flubber · Fluffy slime · Fluorescent oobleck · Frogspawn slime · Frosting · Fruit chew slime G Gak · Galaxy slime · Gelatin slime · Glass · Glimmer slime · Glitter slime · Glow-in-the-dark slime · Glycerin glue dough · Goop · Gravel · Guar gum slime · Gummy bears · Gummy candy slime · Gunge H Heat-sensitive slime · Hybrids I Iceberg slime · Icee slime · Instant Glop · Instant snow · Iota carrageenan gel J Jelly cube slime · Jelly slime · Jelly × bingsu · Jiggly slime K Kappa carrageenan gel · Kinetic Sand L Lambda carrageenan slime · Lava rock · Liquid Glass · Liquid starch · Locust bean gum · Lotion dough M Magnetic · Marbled slime · Marshmallow creme slime · Marshmallow slime · Mattel Slime · Metallic slime · Methylcellulose movie slime · Microfloam · Microfloam swirl · Mood N Nebula · Nickelodeon green slime · Noise putty · Nonpareil O Oobleck · Ooz Ball P Pearl slime · Photochromic · Polyox · Popping · Potato starch oobleck · Psyllium slime · Pudding putty · Pumice · PVA R Rainbow slime · Retromutagen Ooze S Sand slime · Scented · Seedless starch putty · Self-siphoning gel · Shampoo and salt · Shampoo slime dough · Shaving foam · Silica crunch · Silly Putty · Slay slime · Slushee slime · Snow butter · Snow fizz slime · Soap flake slime · Soap jelly · Soluble film · Sorbet · Sugar bead slime · Sun slime · Super Stuff T Taffy slime · Tapioca oobleck · Television slime · Thermochromic · Thick and glossy slime · Thinking Putty · Two-ingredient glue slime U Unicorn · UV V Volcano W Water slime · Whipped soap flakes · Whipped soap foam X Xanthan and locust bean gel · Xanthan gum slime",
+    "body": "Initial Names and related materials A Agar fluid gel · Agar jelly · Alginate worms and blobs · Arrowroot oobleck · Avalanche slime B Basil seed slime · Bingsu slime · Block bead slime · Boba beads · Boba gel · Bubble pop slime · Butter slime · Butter × snow fizz C Candy · Carrageenan · Chew · Chia seed gel · Chia seed slime · Classic white slime · Clay-free butter slime · Clean mud · Clear contact solution slime · Clear slime · Cloud cream slime · Cloud dough slime · Cloud over clear · Cloud slime · Coated · Color-changing · Condensed milk slime · Conditioner dough · Contact solution slime · Cooked play dough · Cooked starch goo · Cornstarch glue dough · Cornstarch salt clay · Crunchy · Crystal slime D DIY clay slime · DIY topping kit · Duos E Ecto-Plazm · “Edible” slime F Factory-made wet slime · Fake snot · Fiber · Fimo crunch · Fishbowl slime · Fizzing oobleck · Flaxseed slime · Floam · Flubber · Fluffy slime · Fluorescent oobleck · Frogspawn slime · Frosting · Fruit chew slime G Gak · Galaxy slime · Gelatin slime · Glass · Glimmer slime · Glitter slime · Glow-in-the-dark slime · Glycerin glue dough · Goop · Gravel · Guar gum slime · Gummy bears · Gummy candy slime · Gunge H Heat-sensitive slime · Hybrids I Iceberg slime · Icee slime · Instant Glop · Instant snow · Iota carrageenan gel J Jelly cube slime · Jelly slime · Jelly × bingsu · Jiggly slime K Kappa carrageenan gel · Kinetic Sand L Lambda carrageenan slime · Lava rock · Liquid Glass · Liquid starch · Locust bean gum · Lotion dough M Magnetic · Marbled slime · Marshmallow creme slime · Marshmallow slime · Mattel Slime · Metallic slime · Methylcellulose movie slime · Microfloam · Microfloam swirl · Mood N Nebula · Nickelodeon green slime · No-cook play dough · Noise putty · Nonpareil O Oobleck · Ooz Ball P Pearl slime · Photochromic · Play dough · Polyox · Popping · Potato starch oobleck · Psyllium slime · Pudding putty · Pumice · PVA R Rainbow slime · Retromutagen Ooze · Rice flour play dough S Salt dough · Salt dough with cornstarch · Sand slime · Scented · Seedless starch putty · Self-siphoning gel · Shampoo and salt · Shampoo slime dough · Shaving foam · Silica crunch · Silly Putty · Slay slime · Slushee slime · Snow butter · Snow fizz slime · Soap flake slime · Soap jelly · Soluble film · Sorbet · Sugar bead slime · Sun slime · Super Stuff T Taffy slime · Tapioca oobleck · Television slime · Thermochromic · Thick and glossy slime · Thinking Putty · Two-ingredient glue slime U Unicorn · UV V Volcano W Water slime · Whipped soap flakes · Whipped soap foam X Xanthan and locust bean gel · Xanthan gum slime",
     "path": "guide/about.html#slime-name-index",
     "legacy": "README--slime-name-index"
   },
@@ -677,6 +719,13 @@ const records = [
     "body": "Likely to chew, swallow or put hands in the mouth? Skip loose slime, even recipes described as edible or taste-safe. Try watching an adult pour oobleck instead. Sticky, stretchy food can choke, too. Making something for children at home? Health Canada advises using recipes without borax, boric acid or contact lens solution. Try plain cornstarch and water or xanthan goo with close supervision. For a purchased toy, respect its age grading, warnings and directions. Sensitive skin, eczema or cuts? Avoid direct contact. Swirl a sample in a closed transparent tub, or manipulate a sealed, double-bagged sample with an adult supervising. Keep plastic bags away from small children. Check for food allergies and avoid fragrances, dyes and preservatives that bother the player. Children or pets nearby? Keep powders, solutions, finished batches and scraps out of reach. Small charms, hard toppings, foam beads and rubbery gel pieces are choking hazards. Skip water beads entirely. They can expand inside the body and block the intestine. Keep strong magnets out of play.",
     "path": "guide/safety.html#choose-for-the-player",
     "legacy": "safety--choose-for-the-player"
+  },
+  {
+    "title": "Salt dough safety",
+    "chapter": "Safety & first aid",
+    "body": "Keep salt dough and play dough away from mouths. Too much salt can cause poisoning . Skip these recipes for anyone likely to taste the dough. Keep finished ornaments, scraps and trash out of pets’ reach. Drying leaves the salt behind. For uncooked crafts, choose commercially treated flour explicitly labeled ready to eat. The FDA warns against using raw flour for play or trying to make it safe by heating it at home . For cooked dough, an adult prepares the batch and lets it cool completely before play. Never dust a play surface with raw flour. If someone swallows salty dough, contact a poison center promptly. If a pet eats dough or an ornament, call a veterinarian immediately .",
+    "path": "guide/safety.html#salt-dough-safety",
+    "legacy": "safety--salt-dough-safety"
   },
   {
     "title": "At the table",
@@ -926,7 +975,7 @@ const records = [
   {
     "title": "Oobleck and kitchen slimes",
     "chapter": "Oobleck & kitchen slime",
-    "body": "Slime encyclopedia · Safety and first aid · Gums and gels · Glue slimes Try rolling a ball of oobleck. It holds together as long as you keep it moving, then runs through your fingers the moment you stop. You can make a spoonable paste with exactly the same two ingredients by changing the proportions and adding heat. For this kind of play Try Time to allow Tap a hard surface, then sink a finger into it Oobleck or other starches A few minutes Draw trails with a spoon Cooked starch or condensed milk Cooking and cooling Press a thumbprint into soft dough Pudding putty A few minutes Pull a speckled ribbon Basil , chia or flax Minutes for basil, overnight for chia or flax Lift a wobbly sheet or trail sticky threads Psyllium or gelatin Heating and cooling Stretch a sticky foam Marshmallow creme or marshmallows Creme works cold Pull and fold a dense candy putty Gummies or fruit chews Heating and cooling",
+    "body": "Slime encyclopedia · Safety and first aid · Gums and gels · Glue slimes Try rolling a ball of oobleck. It holds together as long as you keep it moving, then runs through your fingers the moment you stop. You can make a spoonable paste with exactly the same two ingredients by changing the proportions and adding heat. For this kind of play Try Time to allow Tap a hard surface, then sink a finger into it Oobleck or other starches A few minutes Draw trails with a spoon Cooked starch or condensed milk Cooking and cooling Press a thumbprint into soft dough Pudding putty A few minutes Make imprints or roll coils Salt dough and play dough A few minutes to mix, a day or more to dry keepsakes Pull a speckled ribbon Basil , chia or flax Minutes for basil, overnight for chia or flax Lift a wobbly sheet or trail sticky threads Psyllium or gelatin Heating and cooling Stretch a sticky foam Marshmallow creme or marshmallows Creme works cold Pull and fold a dense candy putty Gummies or fruit chews Heating and cooling",
     "path": "guide/kitchen.html#oobleck-and-kitchen-slimes",
     "legacy": "kitchen--oobleck-and-kitchen-slimes"
   },
@@ -971,6 +1020,13 @@ const records = [
     "body": "For a no-cook version, blend ¼ cup instant pudding mix and ½ cup cornstarch . Stir in ⅓ cup comfortably warm water . Knead in up to another ½ cup cornstarch a spoonful at a time until the dough takes a thumbprint. Work in a few drops of water if it cracks. Instant mixes often contain modified starch that thickens in cold liquid. Cook-and-serve mixes behave differently. See Little Bins for Little Hands' pudding slime .",
     "path": "guide/kitchen.html#pudding-putty",
     "legacy": "kitchen--pudding-putty"
+  },
+  {
+    "title": "Salt dough and play dough",
+    "chapter": "Oobleck & kitchen slime",
+    "body": "For a lasting impression , start with salt dough . The basic ratio by volume is two parts flour to one part salt, with up to one part water. A leaf vein pressed into a disc stays visible as the dough dries. For rolling and reshaping , oil helps a soft dough bend without cracking. No-cook play dough comes together in a bowl. In cooked play dough and rice flour play dough , heat swells the starch grains and thickens the mixture until it leaves the sides of the pan. Two ways to use cornstarch · In salt dough with cornstarch , a little cornstarch and rice flour go into the wheat dough. Try pressing a pattern into a thin piece. In cornstarch salt clay , cornstarch supplies all the starch. Stir it into cold water first, then cook it with salt water. Compare the result with cold oobleck , which flows as soon as you stop squeezing. Keep salt dough away from mouths and pets, even when dry. Use only flour sold as ready to eat for uncooked crafts. Ordinary flour can carry germs. The FDA advises against trying to treat flour at home . An adult handles powders and heat. See salt dough safety .",
+    "path": "guide/kitchen.html#salt-dough-and-play-dough",
+    "legacy": "kitchen--salt-dough-and-play-dough"
   },
   {
     "title": "Seed and fiber slimes",
@@ -1122,7 +1178,7 @@ const records = [
   {
     "title": "Soap slimes and soft doughs",
     "chapter": "Soap & soft doughs",
-    "body": "Slime encyclopedia · Safety and first aid · Kitchen slimes Lift a spoonful and watch what comes back down. Soap flakes can make a slow, slippery pour. Whipped foam leaves a mound of bubbles. Shampoo dough takes a print that gradually disappears. For a film that stretches between your hands and folds back into itself, see glue slimes . Use a tray and tools. An adult should prepare these small samples, supervise play and handle all heat, graters and powders. Use plain, nonmedicated, fragrance-free personal care products where possible. Skip laundry products, household cleaners and disinfectants. Even mild shampoo can irritate eyes and repeated soap exposure can cause dermatitis . Use spoons and spatulas to limit skin contact. Skip these materials if skin is irritated or players might put them in their mouths. Measurements are by volume. A tablespoon (tbsp) is about 15 mL, a teaspoon (tsp) about 5 mL. The recipes below adapt the linked activities for small trays. Formulas vary by brand, so watch the texture as you mix.",
+    "body": "Slime encyclopedia · Safety and first aid · Kitchen slimes For dough made with flour, salt or cornstarch and water, see salt dough and play dough . Lift a spoonful and watch what comes back down. Soap flakes can make a slow, slippery pour. Whipped foam leaves a mound of bubbles. Shampoo dough takes a print that gradually disappears. For a film that stretches between your hands and folds back into itself, see glue slimes . Use a tray and tools. An adult should prepare these small samples, supervise play and handle all heat, graters and powders. Use plain, nonmedicated, fragrance-free personal care products where possible. Skip laundry products, household cleaners and disinfectants. Even mild shampoo can irritate eyes and repeated soap exposure can cause dermatitis . Use spoons and spatulas to limit skin contact. Skip these materials if skin is irritated or players might put them in their mouths. Measurements are by volume. A tablespoon (tbsp) is about 15 mL, a teaspoon (tsp) about 5 mL. The recipes below adapt the linked activities for small trays. Formulas vary by brand, so watch the texture as you mix.",
     "path": "guide/soap.html#soap-slimes-and-soft-doughs",
     "legacy": "soap--soap-slimes-and-soft-doughs"
   },
@@ -1390,6 +1446,7 @@ const bookmarks = {
   "README--about-the-reference": "guide/about.html#about-the-reference",
   "safety--choosing-handling-and-storing-slime": "guide/safety.html#choosing-handling-and-storing-slime",
   "safety--choose-for-the-player": "guide/safety.html#choose-for-the-player",
+  "safety--salt-dough-safety": "guide/safety.html#salt-dough-safety",
   "safety--at-the-table": "guide/safety.html#at-the-table",
   "safety--if-something-goes-wrong": "guide/safety.html#if-something-goes-wrong",
   "safety--cleanup-and-storage": "guide/safety.html#cleanup-and-storage",
@@ -1432,6 +1489,7 @@ const bookmarks = {
   "kitchen--cooked-starch-goo": "recipes/cooked-starch-goo.html",
   "kitchen--condensed-milk-slime": "recipes/condensed-milk-slime.html",
   "kitchen--pudding-putty": "recipes/pudding-putty.html",
+  "kitchen--salt-dough-and-play-dough": "guide/kitchen.html#salt-dough-and-play-dough",
   "kitchen--seed-and-fiber-slimes": "guide/kitchen.html#seed-and-fiber-slimes",
   "kitchen--chia-seed-slime": "guide/kitchen.html#chia-seed-slime",
   "kitchen--basil-seed-slime": "recipes/basil-seed-slime.html",

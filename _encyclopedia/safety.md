@@ -9,6 +9,14 @@
 - **Sensitive skin, eczema or cuts?** Avoid direct contact. Swirl a sample in a closed transparent tub, or manipulate a sealed, double-bagged sample with an adult supervising. Keep plastic bags away from small children. Check for food allergies and avoid fragrances, dyes and preservatives that bother the player.
 - **Children or pets nearby?** Keep powders, solutions, finished batches and scraps out of reach. Small charms, hard toppings, foam beads and rubbery gel pieces are choking hazards. Skip [water beads](https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Water-Beads-Information-Center) entirely. They can expand inside the body and block the intestine. Keep [strong magnets](https://www.poison.org/articles/toy-magnets-are-dangerous-for-children) out of play.
 
+## Salt dough safety
+
+Keep [salt dough and play dough](kitchen.md#salt-dough-and-play-dough) away from mouths. [Too much salt can cause poisoning](https://www.poison.org/articles/sodium-too-much-of-a-good-thing). Skip these recipes for anyone likely to taste the dough. Keep finished ornaments, scraps and trash out of pets’ reach. Drying leaves the salt behind.
+
+For uncooked crafts, choose commercially treated flour explicitly labeled ready to eat. The [FDA warns against using raw flour for play or trying to make it safe by heating it at home](https://www.fda.gov/food/buy-store-serve-safe-food/handling-flour-safely-what-you-need-know). For cooked dough, an adult prepares the batch and lets it cool completely before play. Never dust a play surface with raw flour.
+
+If someone swallows salty dough, contact a [poison center](#if-something-goes-wrong) promptly. If a pet eats dough or an ornament, [call a veterinarian immediately](https://www.petpoisonhelpline.com/poison/homemade-play-dough/).
+
 ## At the table
 
 1. Cover a washable tray, tie hair back and move food and drinks away. Wash hands before and after. Keep craft and lab utensils separate from food equipment. Label everything, including clear solutions. Never store a chemical in a beverage container.

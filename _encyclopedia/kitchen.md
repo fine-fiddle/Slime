@@ -9,6 +9,7 @@ Try rolling a ball of oobleck. It holds together as long as you keep it moving, 
 | Tap a hard surface, then sink a finger into it | [Oobleck](#oobleck) or [other starches](#other-starch-ooblecks) | A few minutes |
 | Draw trails with a spoon | [Cooked starch](#cooked-starch-goo) or [condensed milk](#condensed-milk-slime) | Cooking and cooling |
 | Press a thumbprint into soft dough | [Pudding putty](#pudding-putty) | A few minutes |
+| Make imprints or roll coils | [Salt dough and play dough](#salt-dough-and-play-dough) | A few minutes to mix, a day or more to dry keepsakes |
 | Pull a speckled ribbon | [Basil](#basil-seed-slime), [chia](#chia-seed-slime) or [flax](#flaxseed-slime) | Minutes for basil, overnight for chia or flax |
 | Lift a wobbly sheet or trail sticky threads | [Psyllium](#psyllium-slime) or [gelatin](#gelatin-slime) | Heating and cooling |
 | Stretch a sticky foam | [Marshmallow creme](#marshmallow-creme-slime) or [marshmallows](#marshmallow-slime) | Creme works cold |
@@ -59,6 +60,16 @@ For an opaque, sticky version, an adult stirs **one 14 oz (396 g) can of sweeten
 ### Pudding putty
 
 For a no-cook version, blend **¼ cup instant pudding mix and ½ cup cornstarch**. Stir in **⅓ cup comfortably warm water**. Knead in up to **another ½ cup cornstarch** a spoonful at a time until the dough takes a thumbprint. Work in a few drops of water if it cracks. Instant mixes often contain modified starch that thickens in cold liquid. Cook-and-serve mixes behave differently. See [Little Bins for Little Hands' pudding slime](https://littlebinsforlittlehands.com/pudding-slime/).
+
+## Salt dough and play dough
+
+**For a lasting impression**, start with [salt dough](../recipes/salt-dough.html). The basic ratio by volume is two parts flour to one part salt, with up to one part water. A leaf vein pressed into a disc stays visible as the dough dries.
+
+**For rolling and reshaping**, oil helps a soft dough bend without cracking. [No-cook play dough](../recipes/no-cook-play-dough.html) comes together in a bowl. In [cooked play dough](../recipes/cooked-play-dough.html) and [rice flour play dough](../recipes/rice-flour-play-dough.html), heat swells the starch grains and thickens the mixture until it leaves the sides of the pan.
+
+**Two ways to use cornstarch** · In [salt dough with cornstarch](../recipes/salt-dough-with-cornstarch.html), a little cornstarch and rice flour go into the wheat dough. Try pressing a pattern into a thin piece. In [cornstarch salt clay](../recipes/cornstarch-salt-clay.html), cornstarch supplies all the starch. Stir it into cold water first, then cook it with salt water. Compare the result with [cold oobleck](../recipes/oobleck.html), which flows as soon as you stop squeezing.
+
+> **Keep salt dough away from mouths and pets, even when dry.** Use only flour sold as ready to eat for uncooked crafts. Ordinary flour can carry germs. The [FDA advises against trying to treat flour at home](https://www.fda.gov/food/buy-store-serve-safe-food/handling-flour-safely-what-you-need-know). An adult handles powders and heat. See [salt dough safety](safety.md#salt-dough-safety).
 
 ## Seed and fiber slimes
 

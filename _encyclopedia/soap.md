@@ -2,6 +2,8 @@
 
 [Slime encyclopedia](README.md) · [Safety and first aid](safety.md) · [Kitchen slimes](kitchen.md)
 
+For dough made with flour, salt or cornstarch and water, see [salt dough and play dough](kitchen.md#salt-dough-and-play-dough).
+
 Lift a spoonful and watch what comes back down. [Soap flakes](#soap-flake-slime) can make a slow, slippery pour. [Whipped foam](#whipped-soap-foam) leaves a mound of bubbles. [Shampoo dough](#shampoo-slime-dough) takes a print that gradually disappears. For a film that stretches between your hands and folds back into itself, see [glue slimes](glue.md).
 
 **Use a tray and tools.** An adult should prepare these small samples, supervise play and handle all heat, graters and powders. Use plain, nonmedicated, fragrance-free personal care products where possible. Skip laundry products, household cleaners and disinfectants. Even mild [shampoo can irritate eyes](https://www.poison.org/articles/shampoo) and repeated [soap exposure can cause dermatitis](https://www.nhs.uk/conditions/contact-dermatitis/causes/). Use spoons and spatulas to limit skin contact. Skip these materials if skin is irritated or players might put them in their mouths.

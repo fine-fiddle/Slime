@@ -3,6 +3,7 @@
 import csv
 from dataclasses import dataclass
 from html import escape, unescape
+from itertools import cycle
 import json
 from pathlib import Path
 import posixpath
@@ -27,6 +28,7 @@ CHAPTERS = {
 FEATURED = [
     "Classic white slime", "Butter slime", "Oobleck", "Cloud slime",
     "Fluffy slime", "Clear slime", "Bingsu slime", "Galaxy slime",
+    "Salt dough",
 ]
 COLORS = ["#68e5a1", "#ffdb75", "#bea6ff", "#a7dbff", "#ffaec6", "#80e3da", "#ffb68e", "#c7b1ff"]
 READER = Template((SOURCE / "reader.html").read_text())
@@ -117,8 +119,11 @@ def catalog():
                 data[recipe.name] = recipe
     names = FEATURED + sorted(data.keys() - set(FEATURED))
     recipes = [data[name] for name in names]
-    for i, recipe in enumerate(recipes):
-        recipe.color = COLORS[i % len(COLORS)]
+    palette = cycle(COLORS)
+    for recipe in recipes:
+        recipe.color = recipe.color or next(palette)
+        if not re.fullmatch(r"#[0-9a-fA-F]{6}", recipe.color):
+            raise ValueError(f"Invalid color for {recipe.name}")
     if len({r.path for r in recipes}) != len(recipes):
         raise ValueError("Recipe URLs must be unique")
     return recipes
@@ -167,7 +172,7 @@ def finder(recipes):
 
 
 def instructions(recipes):
-    """Parse the three Markdown collections once, with one H2 per finder row."""
+    """Parse the Markdown collections once, with one H2 per finder row."""
     entries = {}
     for source in sorted((SOURCE / "steps").glob("*.md")):
         sections = re.split(r"^## (.+)$", source.read_text(), flags=re.M)
@@ -205,7 +210,12 @@ def card(recipe, content, recipes):
         raise ValueError(f"No published source for {recipe.name}")
 
     handling = "Keep slime out of mouths and drains. Wash hands before and after play."
-    if recipe.chapter in ("glue", "effects", "textures") and recipe.name not in (
+    safety = ""
+    if recipe.anchor == "kitchen--salt-dough-and-play-dough":
+        safety = "#salt-dough-safety"
+        handling = ("Supervise play. Keep dough and dried pieces away from pets. "
+                    "Discard scraps and leftover dough after play. Wash hands, tools and surfaces.")
+    elif recipe.chapter in ("glue", "effects", "textures") and recipe.name not in (
         "Fizzing oobleck", "Fluorescent oobleck", "Cornstarch glue dough", "Glycerin glue dough"
     ):
         handling = "For adults. Use goggles and protective gloves with borate slime. " + handling
@@ -220,7 +230,7 @@ def card(recipe, content, recipes):
     topic = "../" + guide(recipe.chapter) + "#" + recipe.anchor.split("--")[1]
     return SYMBOLS + CARD.substitute(
         name=escape(recipe.name), topic=topic, category=escape(CHAPTERS[recipe.chapter]),
-        icon=recipe.illustration, intro=intro, warning=warning, ingredients=ingredients,
+        icon=recipe.illustration, intro=intro, warning=warning, safety=safety, ingredients=ingredients,
         steps=steps, tip=tip, sources=sources, handling=handling, related=recipe_links(others[:3])
     )
 
