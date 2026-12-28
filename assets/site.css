@@ -37,6 +37,7 @@ blockquote p{margin:0}
 li{margin-bottom:.6em}
 ol,ul{padding-left:1.48em}
 .wrap{overflow:auto;margin:22px 0}
+.column-label{display:none}
 table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
 th{background:#17453d;color:#fff;text-align:left}
 th,td{padding:12px 13px;vertical-align:top}
@@ -62,10 +63,21 @@ main{margin:0;padding:55px 5% 30px}
 article{padding:29px 0}
 body{font-size:16px}
 #README h1+p{font-size:19px}
-th,td{padding:9px;font-size:14px;overflow-wrap:anywhere}
-table:has(th:nth-child(5)){min-width:520px}
-#kitchen table:has(th:nth-child(4)) :is(td,th){padding:7px 4px;font-size:13px}
+/* Keep whole words in the minimum column width. Wide tables scroll inside .wrap. */
+th,td{padding:9px;font-size:14px}
 #README img,#science img{width:100%}
+}
+@media screen and (max-width:520px){
+ .comparison,.comparison tbody,.comparison tr{display:block}
+ .comparison thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .comparison tbody tr{border:1px solid var(--edge);border-radius:10px;background:var(--paper)}
+ .comparison tbody tr+tr{margin-top:14px}
+ .comparison td{display:grid;grid-template-columns:minmax(min-content,32%) 1fr;gap:12px;padding:10px 12px;font-size:15px}
+ .comparison td:first-child{background:#17453d;color:#fff;font-weight:650;border-radius:9px 9px 0 0}
+ .comparison td:first-child a{color:inherit;text-decoration-color:currentColor}
+ .comparison td:last-child{border:none}
+ .comparison td>span:empty{border-bottom:1px dotted var(--muted)}
+ .comparison .column-label{display:block;font-size:14px;font-weight:600}
 }
 @media print{aside,.outline{display:none}article{break-before:page;padding:0;border:0}article:first-child{break-before:auto}main{margin:0;padding:0}body,td,th{font-size:10pt}th{color:#111}h1,h2,h3{break-after:avoid}tr,blockquote,img{break-inside:avoid}.wrap{overflow:visible}}
 #finder-link{display:flex;align-items:center;gap:11px;margin-top:14px}

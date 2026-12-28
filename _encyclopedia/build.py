@@ -135,6 +135,8 @@ def layout(content, title, current=None):
     if home:
         extra = ('<link rel="stylesheet" href="assets/finder.css">\n'
                  '<script defer src="assets/finder.js"></script>')
+    else:
+        content = re.sub(r"<table>.*?</table>", guide_table, content, flags=re.S)
     page = READER.substitute(
         title=escape(title), root=root, menu="\n".join(menu), extra=extra, content=content
     )
@@ -223,12 +225,33 @@ def card(recipe, content, recipes):
     )
 
 
+def guide_table(match):
+    """Repeat comparison headings next to their values when a row stacks on phones."""
+    table = match.group()
+    headers = re.findall(r"<th>(.*?)</th>", table, re.S)
+    if len(headers) > 2:
+        def label_row(row):
+            cells = re.findall(r"<td>(.*?)</td>", row[2], re.S)
+            if len(cells) != len(headers):
+                raise ValueError(f"Check the table row under {headers}")
+            items = [
+                f'<td role="cell"><span class="column-label" aria-hidden="true">{escape(plain(label))}</span>'
+                f'<span>{value}</span></td>'
+                for label, value in zip(headers, cells)
+            ]
+            return row[1] + "\n" + "\n".join(items) + "\n</tr>"
+
+        table = re.sub(r"(<tr[^>]*>)\s*(<td>.*?)</tr>", label_row, table, flags=re.S)
+        # Retain native table semantics on engines that drop them for display: grid/block.
+        table = table.replace("<table>", '<table class="comparison" role="table">')
+        table = table.replace("<thead>", '<thead role="rowgroup">').replace("<tbody>", '<tbody role="rowgroup">')
+        table = table.replace("<tr ", '<tr role="row" ').replace("<th>", '<th role="columnheader" scope="col">')
+    return f'<div class="wrap">{table}</div>'
+
+
 def chapter(stem, by_topic, records, pages):
     content = markdown((SOURCE / f"{stem}.md").read_text())
     content = content.replace('src="comparison.svg"', 'src="../assets/comparison.svg"')
-    content = content.replace("<table>", '<div class="wrap"><table>').replace(
-        "</table>", "</table></div>"
-    )
     content = re.sub(r"<colgroup>.*?</colgroup>", "", content, flags=re.S)
 
     def internal_link(match):

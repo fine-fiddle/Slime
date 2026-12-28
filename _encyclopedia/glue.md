@@ -38,8 +38,8 @@ No added borax powder does **not** guarantee a borate-free recipe. Formulations 
 
 | Container | Ingredients |
 | --- | --- |
-| A, activator | ¼ level US teaspoon plain borax (sodium tetraborate decahydrate) and ½ cup (120 mL) warm water |
-| B, base | ½ cup (120 mL) washable white or clear school glue and ½ cup (120 mL) warm water. Optional drop of food coloring |
+| A,&nbsp;activator | ¼ level US teaspoon plain borax (sodium tetraborate decahydrate) and ½ cup (120&nbsp;mL) warm water |
+| B,&nbsp;base | ½ cup (120&nbsp;mL) washable white or clear school glue and ½ cup (120&nbsp;mL) warm water. Optional drop of food coloring |
 
 1. Label A. Stir until the powder dissolves completely. Let it cool. Use the **liquid** only. Don't add dry powder to glue. Never substitute boric acid, a pest-control product or a detergent blend.
 2. In B, stir the glue and water until uniform. Color now for an even tint. Put a little plain base aside if you want to adjust the batch later.
