@@ -100,7 +100,7 @@ Use the practical's risk assessment, splash protection, gloves, technician-prepa
 
 ### Soluble film slime
 
-A variation starts with a piece of clean **water-soluble PVOH film**. In [Katz's classroom demonstration](http://www.chymist.com/Slimebag.pdf), an educator dissolves a 20 cm square (about 1.4 g) of a specified thin film in 25 mL water, then stirs in 5 mL of 4% borax solution. The grade determines whether the film dissolves cold or needs warm water. Film thickness changes how much polymer goes into the cup. Use only purpose-supplied, unused film and the lab precautions above. Never cut open [detergent capsules](https://www.poison.org/articles/laundry-detergent-pods-and-children).
+A variation starts with a piece of clean **water-soluble PVOH film**. In [Katz's classroom demonstration](http://www.chymist.com/Slimebag.pdf), an educator dissolves a 20 cm square (about 1.4 g) of a specified thin film in 25 mL water, then stirs in 5 mL of 4% borax solution. The grade determines whether the film dissolves cold or needs warm water. Film thickness changes how much polymer goes into the cup. Use only purpose-supplied, unused film and follow the [lab precautions for polyvinyl alcohol slime](glue.md#polyvinyl-alcohol-lab-slime). Never cut open [detergent capsules](https://www.poison.org/articles/laundry-detergent-pods-and-children).
 
 ## Troubleshooting
 

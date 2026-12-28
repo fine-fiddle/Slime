@@ -68,6 +68,7 @@ function filterRecipes(returnToTop=true){
   $('#count').textContent = (activeFilters()?visible+' of ':'')+recipes.length+' recipes'
   $('#empty-recipes').hidden = visible>0
   reset.disabled = !activeFilters()
+  if(returnToTop) saveFilters()
   $('#base-note').hidden = !includesBase || !(pins.size || term)
   // Count options against the other filters, so only valid combinations appear.
   const available = vocabulary.filter(item=>!pins.has(item)&&counts.has(item)&&typed(item))
@@ -101,6 +102,11 @@ function toggleIngredient(item){
   if(pins.has(item))pins.delete(item)
   else pins.add(item)
   ingredient.value=''
+  renderPins()
+  filterRecipes()
+  ingredient.focus({preventScroll:true})
+}
+function renderPins(){
   chosen.replaceChildren()
   for(const key of pins){
     const chip=document.createElement('button')
@@ -113,8 +119,6 @@ function toggleIngredient(item){
     chip.onclick=()=>toggleIngredient(key)
     chosen.append(chip)
   }
-  filterRecipes()
-  ingredient.focus({preventScroll:true})
 }
 nameField.oninput=()=>filterRecipes()
 ingredient.oninput=()=>{filterRecipes();showOptions(true)}
@@ -159,11 +163,37 @@ table.tBodies[0].onclick=e=>{
   if(item)toggleIngredient(item.textContent)
   else if(!e.target.closest('a')&&!window.getSelection().toString())e.target.closest('tr')?.querySelector('a').click()
 }
-$('#sort-name').onclick=e=>{
-  const th=e.currentTarget.closest('th')
-  const direction=th.getAttribute('aria-sort')==='ascending'?-1:1
+const sortHeader = $('#sort-name').closest('th')
+function sortRecipes(direction){
+  const th=sortHeader
   th.setAttribute('aria-sort',direction===1?'ascending':'descending')
   const sorted=[...recipes].sort((a,b)=>direction*a.name.localeCompare(b.name))
   table.tBodies[0].append(...sorted.map(recipe=>recipe.row))
 }
+$('#sort-name').onclick=()=>{
+  sortRecipes(sortHeader.getAttribute('aria-sort')==='ascending'?-1:1)
+  saveFilters()
+}
+
+// Replace the current history entry so Back never steps through keystrokes.
+function saveFilters(){
+  if(location.protocol==='file:')return
+  const url=new URL(location.href)
+  const query=url.searchParams
+  for(const key of ['name','ingredient','with','order'])query.delete(key)
+  if(nameField.value)query.set('name',nameField.value)
+  if(ingredient.value)query.set('ingredient',ingredient.value)
+  for(const item of pins)query.append('with',item)
+  const order=sortHeader.getAttribute('aria-sort')
+  if(order!=='none')query.set('order',order)
+  history.replaceState(null,'',url)
+}
+
+const query=new URLSearchParams(location.search)
+nameField.value=query.get('name')||''
+ingredient.value=query.get('ingredient')||''
+for(const item of query.getAll('with'))if(vocabulary.includes(item))pins.add(item)
+if(query.get('order')==='ascending')sortRecipes(1)
+if(query.get('order')==='descending')sortRecipes(-1)
+renderPins()
 filterRecipes(false)

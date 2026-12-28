@@ -1,0 +1,40 @@
+<article class="recipe">
+  <div class="recipe-actions">
+    <a href="../index.html" class="back-link"><span aria-hidden="true">←</span> Back to finder</a>
+    <button type="button" id="print" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>
+      Print recipe
+    </button>
+  </div>
+  <header class="recipe-heading">
+    <div>
+      <a class="vol" href="$topic">$category</a>
+      <h1>$name</h1>
+      $intro
+    </div>
+    $icon
+  </header>
+  <div class="caution">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg>
+    <div>$warning <a href="../guide/safety.html">Safety guide</a></div>
+  </div>
+  <div class="directions">
+    <section class="supplies">
+      <h2>Ingredients</h2>
+      $ingredients
+    </section>
+    <section class="method">
+      <h2>Method</h2>
+      $steps
+      $tip
+    </section>
+  </div>
+  <footer>
+    <p>$handling <a href="../guide/safety.html#cleanup-and-storage">Cleanup and storage</a></p>
+    <div class="sources"><h2>Sources</h2>$sources</div>
+    <div class="related">
+      <h2>Try next</h2>
+      $related
+    </div>
+  </footer>
+</article>

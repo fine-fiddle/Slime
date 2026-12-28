@@ -16,7 +16,7 @@
 .field:focus-within{outline:3px solid #c6efdb;border-color:var(--link)}
 .field input{background:transparent;border:0;min-width:0;padding:0;height:100%;outline:none}
 .field input::placeholder{color:#6a7d76}
-.field svg,#sort-name svg,#finder-link svg,.go svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.field svg,#sort-name svg,.go svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #recipes button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 .ingredient-picker{position:relative}
 #recipes #browse{display:grid;place-items:center;width:38px;height:42px;flex:none;margin-right:-8px}
@@ -48,7 +48,7 @@
 #recipe-table td:first-child{padding-left:16px}
 #recipe-table .go{color:var(--link);padding-right:15px}
 #recipe-table .go svg{display:block}
-#sort-name,#finder-link{display:flex;align-items:center;gap:9px}
+#sort-name{display:flex;align-items:center;gap:9px}
 th[aria-sort=ascending] #sort-name svg,th[aria-sort=descending] #sort-name svg{display:none}
 th[aria-sort=ascending] #sort-name::after{content:'↑'}
 th[aria-sort=descending] #sort-name::after{content:'↓'}
@@ -66,7 +66,6 @@ th[aria-sort=descending] #sort-name::after{content:'↓'}
 #empty-recipes strong{font:700 25px Georgia,serif}
 #empty-recipes p{margin:5px 0 14px}
 #empty-recipes button{background:#17453d;color:#fff;border-radius:8px;padding:8px 14px;font-size:15px}
-#finder-link{margin-top:14px;gap:11px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:1120px){
  #recipe-table .sample{width:41px;height:40px}
