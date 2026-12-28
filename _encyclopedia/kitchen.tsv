@@ -1,0 +1,37 @@
+Oobleck	goop, magic mud, cornflour slime, cornstarch slime	cornstarch, water	Firm on impact, runny at rest	kitchen--oobleck	oobleck
+Potato starch oobleck	potato oobleck	potato starch, water	Firms up, then slips like silk	kitchen--other-starch-ooblecks	oobleck
+Tapioca oobleck	tapioca starch slime, tapioca flour oobleck	tapioca starch, water	Crumbly under pressure	kitchen--other-starch-ooblecks	oobleck
+Arrowroot oobleck	arrowroot starch slime, arrowroot flour oobleck	arrowroot starch, water	Drips in soft clumps	kitchen--other-starch-ooblecks	oobleck
+Cooked starch goo	cornstarch paste, cooked cornflour slime	cornstarch, water	Glossy paste that holds a trail	kitchen--cooked-starch-goo	classic
+Condensed milk slime	milk slime	sweetened condensed milk, cornstarch, sugar	Thick, sticky ribbons	kitchen--condensed-milk-slime	butter
+Pudding putty	pudding slime, pudding dough	instant pudding mix, cornstarch, water	Soft dough that holds a print	kitchen--pudding-putty	butter
+Chia seed gel	soaked chia, chia mucilage	chia seeds, water	Slippery with tiny seed centers	kitchen--chia-seed-slime	jelly
+Chia seed slime	chia starch slime	chia seeds, cornstarch, water	Speckled, slow-flowing folds	kitchen--chia-seed-slime	oobleck
+Basil seed slime	sabja slime, sweet basil slime	sweet basil seeds, cornstarch, water	Pulls into speckled sheets	kitchen--basil-seed-slime	classic
+Flaxseed slime	flax seed slime, linseed slime	whole flaxseeds, xanthan gum, cornstarch, water	Slippery seeds in a slow pull	kitchen--flaxseed-slime	classic
+Psyllium slime	fiber slime, fibre slime, Metamucil slime	psyllium husk powder, water	Translucent and jiggly	kitchen--psyllium-slime	jelly
+Gelatin slime	fake snot, gelatine slime	unflavored gelatin, light corn syrup, water	Sticky, springy threads	kitchen--gelatin-slime	jelly
+Marshmallow creme slime	marshmallow fluff slime, marshmallow cream slime	marshmallow creme, powdered sugar	Soft, stretchy ribbons	kitchen--marshmallow-creme-slime	fluffy
+Marshmallow slime	marshmallow putty	marshmallows, vegetable oil, cornstarch	Fluffy putty that firms up	kitchen--marshmallow-slime	fluffy
+Gummy candy slime	gummy bear slime, gummy putty	gelatin gummy bears, cornstarch, powdered sugar	Dense, sticky pull	kitchen--gummy-candy-slime	jelly
+Fruit chew slime	Starburst slime, fruit candy putty	fruit chews, vegetable oil, powdered sugar	Firm putty that pulls in bands	kitchen--taffy-and-fruit-chews	swirl
+Taffy slime	saltwater taffy slime	saltwater taffy, powdered sugar	Soft, stretchy candy folds	kitchen--taffy-and-fruit-chews	swirl
+Xanthan gum slime	xanthan goo, xanthan gel	xanthan gum, water	Stringy drips, easy to stir	gels--xanthan-gum	clear
+Seedless starch putty	xanthan putty, seedless slime	xanthan gum, cornstarch, water	Kneadable, slowly slumps	gels--seedless-starch-putty	butter
+Guar gum slime	hydrated guar, guar goo	guar gum, water	Smooth, slippery pour	gels--guar-gum	classic
+Alginate worms and blobs	alginate slime, spherification, popping boba	sodium alginate, calcium chloride, water	Firm skin, liquid center	gels--alginate-worms-and-blobs	jelly
+Agar jelly	agar agar, crush jelly	agar powder, water	Brittle gel that breaks apart	gels--agar-jelly-and-fluid-gel	jelly
+Agar fluid gel	blended agar, spreadable agar	agar powder, water	Smooth, holds a swirled ridge	gels--agar-jelly-and-fluid-gel	swirl
+Iota carrageenan gel	iota milk jelly	iota carrageenan, dairy milk	Springy, bendable gel	gels--carrageenan	jelly
+Kappa carrageenan gel	kappa milk jelly	kappa carrageenan, dairy milk	Firm gel with a brittle break	gels--carrageenan	jelly
+Lambda carrageenan slime	lambda thickened milk	lambda carrageenan, dairy milk	Thick but still pourable	gels--carrageenan	classic
+Xanthan and locust bean gel	elastic gum blend, carob bean gum gel	xanthan gum, locust bean gum, water	Elastic, springy sheet	gels--elastic-gum-blends	jelly
+Soap flake slime	bar soap slime, soap shavings slime	bar soap, water	Slippery ropes or soft gel	soap--soap-flake-slime	clear
+Whipped soap flakes	bar soap foam	bar soap, water	Frothy and light	soap--soap-flake-slime	bubbles
+Clean mud	ghost mud, toilet paper slime, soap pulp	toilet paper, bar soap, water	Soft, moldable paper pulp	soap--clean-mud	cloud
+Whipped soap foam	bubble foam, hand soap foam	foaming hand soap, water	Airy peaks of tiny bubbles	soap--whipped-soap-foam	bubbles
+Soap jelly	jelly soap, body wash jelly	unflavored gelatin, body wash, vegetable glycerin, water	Wobbles and tears when pulled	soap--soap-jelly	jelly
+Shampoo slime dough	shampoo and cornstarch slime	shampoo, cornstarch, water	Glossy dough that slowly flows	soap--shampoo-slime-dough	oobleck
+Conditioner dough	conditioner cloud dough, conditioner slime	hair conditioner, cornstarch	Soft, smooth and moldable	soap--conditioner-and-lotion-dough	cloud
+Lotion dough	lotion cloud dough, lotion slime	body lotion, cornstarch	Creamy, holds a thumbprint	soap--conditioner-and-lotion-dough	cloud
+Shampoo and salt	salt slime, shampoo slime	shampoo, table salt	Can thicken or turn runny	soap--shampoo-and-salt	clear

@@ -72,6 +72,112 @@ table:has(th:nth-child(5)){min-width:520px}
 #README img,#science img{width:100%}
 }
 @media print{aside,.outline{display:none}article{break-before:page;padding:0;border:0}article:first-child{break-before:auto}main{margin:0;padding:0}body,td,th{font-size:10pt}th{color:#111}h1,h2,h3{break-after:avoid}tr,blockquote,img{break-inside:avoid}.wrap{overflow:visible}}
+/* Recipe directory */
+#recipes{max-width:960px;margin:auto;padding:42px 0 36px;border-bottom:2px solid var(--ink)}
+.finder-intro{position:relative;padding:0 155px 0 0;margin-bottom:25px}
+.finder-intro h1{margin:0 0 6px;font-size:clamp(44px,4.7vw,65px)}
+.finder-intro p{margin:0;color:var(--muted);font-size:18px}
+.beaker{position:absolute;width:155px;right:2%;bottom:0}
+.filter-bar{position:relative;z-index:1;background:var(--paper);display:flow-root}
+@media(min-width:901px) and (min-height:650px){
+ .filter-bar{position:sticky;top:0;padding-top:10px}
+ .finder-intro{margin-bottom:15px}
+}
+#base-note{color:var(--muted);font-size:14px;margin:0 0 13px}
+.filters{display:grid;grid-template-columns:1fr 1.14fr;gap:18px}
+.filters label{display:block;font-weight:650;margin-bottom:6px;font-size:15px}
+.field{display:flex;align-items:center;height:48px;border:1px solid #8eaa9e;border-radius:10px;background:white;padding:0 12px;gap:10px}
+.field:focus-within{outline:3px solid #c6efdb;border-color:var(--link)}
+.field input{background:transparent;border:0;min-width:0;padding:0;height:100%;outline:none}
+.field input::placeholder{color:#6a7d76}
+.field svg,#sort-name svg,#finder-link svg,.go svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#recipes button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.ingredient-picker{position:relative}
+#recipes #browse{display:grid;place-items:center;width:38px;height:42px;flex:none;margin-right:-8px}
+#browse[aria-expanded=true] svg{transform:rotate(180deg)}
+#options{position:absolute;top:calc(100% + 5px);left:0;right:0;max-height:min(40vh,295px);overflow:auto;overscroll-behavior:contain;background:white;border:1px solid var(--edge);border-radius:10px;box-shadow:0 12px 24px #17393220;z-index:2;padding:5px;font-size:15px}
+#options [role=option]{cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:6px}
+#options [role=option]:hover,#options [aria-selected=true]{background:#e2f5e6}
+#options span{font-size:13px;color:var(--muted)}
+#chosen{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+#chosen:not(:empty){margin-top:14px}
+#chosen button{display:flex;align-items:center;background:#d4f2d6;color:#145443;gap:8px;border-radius:16px;padding:3px 11px}
+#chosen button:hover{background:#bceac2}
+#chosen span{font-size:18px;line-height:1}
+.summary{display:flex;align-items:center;gap:14px;font-size:14px;margin:18px 0 12px;color:var(--muted)}
+#count{font-weight:650;color:var(--ink)}
+#recipes #reset-filters{font-weight:550;color:var(--link);text-decoration:underline;text-underline-offset:.15em}
+#recipes #reset-filters:disabled{display:none}
+.summary a{margin-left:auto}
+.recipe-list{border:1px solid var(--edge);border-radius:12px;overflow:clip;background:#fff}
+#recipe-table{table-layout:fixed;border-collapse:separate;border-spacing:0}
+#recipe-table thead th{vertical-align:middle;font-size:14px;font-weight:600;padding:12px 9px}
+#recipe-table th:first-child{width:32%;padding-left:19px}
+#recipe-table th.feel{width:24%}
+#recipe-table th.go{width:43px}
+#recipe-table tbody tr{background:white;cursor:pointer}
+#recipe-table tbody tr:is(:hover,:focus-within){background:#f5faf2}
+#recipe-table td{vertical-align:middle;padding:13px 9px;overflow-wrap:anywhere}
+#recipe-table tr:last-child td{border-bottom:0}
+#recipe-table td:first-child{padding-left:16px}
+#recipe-table .go{color:var(--link);padding-right:15px}
+#recipe-table .go svg{display:block}
+#sort-name,#finder-link{display:flex;align-items:center;gap:9px}
+th[aria-sort=ascending] #sort-name svg,th[aria-sort=descending] #sort-name svg{display:none}
+th[aria-sort=ascending] #sort-name::after{content:'↑'}
+th[aria-sort=descending] #sort-name::after{content:'↓'}
+#sort-name svg{width:16px;opacity:.85}
+#recipe-table a{display:flex;align-items:center;gap:13px;font-size:16px;line-height:1.32;text-decoration:none;font-weight:650;color:#17453d}
+#recipe-table a:is(:focus-visible,:hover){text-decoration:underline}
+#recipe-table .sample{width:52px;height:46px;flex:none;stroke:#213d39;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.ingredients{display:flex;flex-wrap:wrap;gap:4px 5px}
+#recipe-table .ingredients button{padding:3px 8px;background:#f0f4ed;border:1px solid #e2eae0;border-radius:7px;font-size:13px;line-height:1.4;text-align:left;color:#34574d}
+#recipe-table .ingredients button[aria-pressed=true],#recipe-table .ingredients button:hover{background:#d2f3d5;border-color:#7eb18f;color:#124635}
+#recipe-table td.feel,.compact-feel{font-size:14px;color:var(--muted)}
+.compact-feel{display:none}
+#picker-help{color:var(--muted);font-size:14px}
+#empty-recipes{text-align:center;padding:46px 10px}
+#empty-recipes strong{font:700 25px Georgia,serif}
+#empty-recipes p{margin:5px 0 14px}
+#empty-recipes button{background:#17453d;color:#fff;border-radius:8px;padding:8px 14px;font-size:15px}
+#finder-link{margin-top:14px;gap:11px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1120px){
+ #recipe-table .sample{width:41px;height:40px}
+ #recipe-table a{gap:8px;font-size:15px}
+ #recipe-table td:first-child{padding-left:10px}
+ .beaker{width:125px}
+ .finder-intro{padding-right:130px}
+}
+@media(max-width:680px),(min-width:901px) and (max-width:1020px){
+ #recipe-table th.feel,#recipe-table td.feel,#recipe-table .go{display:none}
+ #recipe-table th:first-child{width:46%;padding-left:12px}
+ #recipe-table .compact-feel{display:block;font-size:13px;font-weight:400;line-height:1.4;margin-top:4px}
+ #recipe-table a{align-items:flex-start}
+ #recipe-table .sample{width:34px;height:31px}
+ #recipe-table .ingredients button{font-size:12px}
+}
+@media(max-width:600px){
+ #recipes{padding:24px 0}
+ .finder-intro{padding-right:0;margin-bottom:16px}
+ .finder-intro h1{font-size:39px}
+ .finder-intro p{font-size:15px;text-wrap:balance}
+ .beaker{width:84px;right:0;top:-5px}
+ .filters{grid-template-columns:1fr;gap:10px}
+ .filters label{margin-bottom:3px;font-size:14px}
+ .field{height:43px}
+ .summary{font-size:13px;gap:5px 12px;flex-wrap:wrap;margin:12px 0 9px}
+ .summary a{margin-left:0}
+ #recipe-table th:first-child{width:48%}
+ #recipe-table thead th{font-size:13px}
+ #recipe-table a{display:block;font-size:15px}
+ #recipe-table td{padding:11px 7px;vertical-align:top}
+ #recipe-table .sample{display:block;width:38px;height:31px;margin-bottom:3px}
+ #recipe-table .ingredients button{padding:4px 6px}
+}
+@media(max-width:365px){.beaker{width:62px;top:3px}.finder-intro h1{font-size:34px}}
+@media print{.filters,.summary,#picker-help,.go{display:none}}
+
 </style></head>
 <body>
 <aside>
@@ -79,13 +185,15 @@ table:has(th:nth-child(5)){min-width:520px}
 <a class="mascot" href="original.html" aria-label="Visit the original Slime site" title="Psst… remember the original?">
 <svg aria-hidden="true" viewBox="0 0 54 54"><path d="M5 36C-3 18 12 0 29 5Q44 7 46 24C48 33 56 35 51 43C48 50 39 50 32 46Q27 42 19 47Q8 52 5 36" fill="#65dd94" stroke="#183c34" stroke-width="2.5"/><ellipse cx="16" cy="17" rx="7" ry="3" transform="rotate(-36 16 17)" fill="white"/><g fill="#183c34"><circle cx="22" cy="26" r="2.4"/><circle cx="35" cy="26" r="2.4"/></g><path d="M23 33Q29 38 34 33" stroke="#183c34" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
 </a>
-<a href="#README">Slime <br>encyclopedia</a>
+<a href="#recipes">Slime <br>encyclopedia</a>
 </div>
 <button id="toggle" aria-controls="panel" aria-expanded="false">Find &amp; menu</button>
 <div id="panel"><input type="search" aria-label="Search the encyclopedia" id="search" placeholder="Search all chapters">
 <div id="hits" hidden></div>
-<nav><small>Chapters</small>
-<a href="#README"><b>00</b>Start here</a>
+<nav>
+<a id="finder-link" href="#recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10H21M3 15H21M10 4V20"/></svg>Slime finder</a>
+<small>Chapters</small>
+<a href="#README"><b>00</b>About this guide</a>
 <a href="#safety"><b>01</b>Safety &amp; first aid</a>
 <a href="#glue"><b>02</b>Glue &amp; activators</a>
 <a href="#textures"><b>03</b>Texture guide</a>
@@ -100,7 +208,185 @@ table:has(th:nth-child(5)){min-width:520px}
 <a href="#science--ingredient-guide">Ingredient guide</a>
 <a href="#glue--troubleshooting">Fix a batch</a>
 <a href="#safety--if-something-goes-wrong">First aid</a></nav></div></aside>
-<main><article id="README"><div class="vol">00 / Start here</div><h1 id="README--the-slime-encyclopedia">The slime encyclopedia</h1>
+<main><svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="puddle" d="M6 33C6 23 14 22 18 14C23 5 37 6 43 16C47 23 57 23 57 33C57 42 46 46 37 43C29 40 27 46 17 44C8 43 4 38 6 33Z"/>
+    <path id="fold" d="M6 34Q6 26 15 23Q11 17 24 13Q36 12 32 4Q48 9 44 19Q56 21 52 28Q64 38 50 42Q32 47 16 43Q4 42 6 34Z"/>
+    <path id="foam" d="M6 32Q4 23 15 22Q14 11 25 13Q32 4 42 12Q51 12 50 22Q60 25 56 34Q55 45 43 43Q36 49 26 43Q17 46 12 40Q4 40 6 32Z"/>
+    <path id="gum" d="M8 31Q14 22 15 16C20 5 43 6 48 17L55 31Q59 39 49 42Q29 48 14 42Q3 40 8 31Z"/>
+    <g id="shine" stroke="white" stroke-width="3.6" fill="none"><path d="M19 23Q22 15 29 15"/><path d="M15 29h.4"/></g>
+    <g id="classic"><use href="#puddle"/><use href="#shine"/><path fill="none" d="M38 38Q50 40 52 32" opacity=".45"/></g>
+    <g id="jelly"><use href="#gum"/><path d="M12 34Q27 38 51 33" stroke="white" opacity=".5" fill="none"/><use href="#shine"/></g>
+    <g id="clear"><use href="#puddle" fill-opacity=".65"/><use href="#shine"/><g fill="white" stroke-width="1"><circle cx="36" cy="25" r="4"/><circle cx="26" cy="35" r="2"/><circle cx="46" cy="32" r="2"/></g></g>
+    <g id="cloud"><use href="#foam"/><path d="M19 21Q20 16 25 18M30 16Q34 12 38 16M12 31Q12 28 16 28" stroke="white" stroke-width="3.5" fill="none"/></g>
+    <g id="fluffy"><use href="#cloud"/><circle cx="49" cy="7" r="3"/><circle cx="12" cy="12" r="4"/></g>
+    <g id="butter"><use href="#fold"/><path fill="none" d="M15 23Q37 27 44 19M13 35Q36 41 52 28"/><path stroke="white" stroke-width="3" fill="none" d="M21 19L27 18M13 29L23 31"/></g>
+    <g id="swirl"><use href="#fold"/><path fill="none" stroke="white" stroke-width="4" d="M20 22Q36 25 43 18M14 34Q36 40 50 29"/><path fill="none" d="M17 26Q37 30 47 20M29 42Q41 44 54 34" opacity=".5"/></g>
+    <g id="oobleck"><path d="M4 36Q2 29 17 27Q26 23 19 15Q13 4 25 9Q32 13 31 24Q32 28 38 21Q46 15 45 25Q45 29 52 29Q65 32 53 40Q44 45 31 42Q18 47 9 41Q4 40 4 36Z"/><circle cx="40" cy="10" r="4"/><path stroke="#fff" stroke-width="3" d="M24 14L26 20M11 34L18 32"/></g>
+    <g id="crunchy"><use href="#foam"/><g stroke-width="1.4"><circle fill="#ffdde4" cx="20" cy="24" r="5"/><circle fill="#fff5b1" cx="36" cy="17" r="4.5"/><circle fill="#fff" cx="45" cy="31" r="5"/><circle fill="#baf7e0" cx="29" cy="34" r="4"/><circle fill="#efe1ff" cx="15" cy="35" r="2.5"/></g></g>
+    <g id="glitter"><use href="#classic"/><path stroke-width="1.4" fill="#fff7ad" d="M44 3L47 11L54 14L47 17L44 25L41 17L34 14L41 11ZM27 23L29 28L34 30L29 32L27 37L25 32L20 30L25 28Z"/></g>
+    <g id="bubbles"><use href="#clear"/><circle cx="46" cy="10" r="5"/><circle cx="14" cy="10" r="3"/></g>
+  </defs>
+</svg>
+<section id="recipes" aria-labelledby="finder-title">
+  <div class="finder-intro">
+    <h1 id="finder-title">Slime finder</h1>
+    <p>Tap a slime for its recipe or an ingredient to filter.</p>
+    <svg class="beaker" viewBox="0 0 180 108" aria-hidden="true">
+      <g stroke="#193833" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#c6dfcb" stroke="none" d="M15 91Q46 83 79 87T156 88Q186 99 133 99L41 101Q-5 98 15 91"/>
+        <g transform="rotate(17 94 59)">
+          <path fill="#e0f6f1" d="M66 25V80Q66 90 76 90H124Q134 90 134 80V25Z"/>
+          <path fill="#74dd99" d="M66 53Q83 59 100 50T134 48V80Q134 90 124 90H76Q66 90 66 80Z"/>
+          <path fill="#ffcf87" d="M89 58L110 5Q113 0 120 4Q125 7 122 12L97 60Z" transform="rotate(13 105 48)"/>
+          <path fill="#77df99" d="M76 61Q87 53 103 58T122 60" stroke="none"/>
+          <path d="M84 60Q90 55 101 58M120 60H127M120 71H127M116 81H127" fill="none"/>
+          <path d="M73 34V49" stroke="#fff" stroke-width="4"/>
+          <path d="M67 21H133Q141 21 137 28H64Q59 21 67 21" fill="#e0f6f1"/>
+        </g>
+        <path fill="#76e598" d="M21 89Q21 82 33 80Q43 64 56 69Q66 73 66 53T76 24Q84 15 99 25Q113 18 118 34Q121 40 115 43Q110 46 108 41Q103 33 98 38Q94 43 98 54Q100 66 91 66Q84 66 86 54Q87 46 82 50Q78 54 81 72Q89 88 74 91Q63 94 54 90Q40 98 26 94Q20 93 21 89Z"/>
+        <path d="M75 45Q74 30 87 28M39 81Q44 74 51 75" fill="none" stroke="#fff" stroke-width="4"/>
+        <circle cx="50" cy="43" r="6" fill="#72dfa4"/><circle cx="29" cy="62" r="3.5" fill="#ffba9e"/>
+        <path fill="#ffcf73" d="M151 16L154 25L163 28L154 31L151 40L148 31L139 28L148 25Z"/>
+        <path d="M40 16V27M34.5 21.5H45.5M151 69V80M145.5 74.5H156.5"/>
+      </g>
+    </svg>
+  </div>
+  <div class="filter-bar">
+  <div class="filters">
+    <div>
+      <label for="name-filter">Slime name</label>
+      <div class="field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="name-filter" placeholder="Try butter or oobleck" autocomplete="off">
+      </div>
+    </div>
+    <div class="ingredient-picker">
+      <label for="ingredient-filter">Ingredients</label>
+      <div class="field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8M10 3v6l-7 11q0 1 1 1h16q1 0 1-1L14 9V3M7 14h10"/></svg>
+        <input type="search" id="ingredient-filter" placeholder="Try glue or cornstarch" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" aria-describedby="picker-help">
+        <button type="button" id="browse" aria-label="Browse ingredients" aria-controls="options" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
+      </div>
+      <div id="options" role="listbox" aria-label="Ingredient choices" hidden></div>
+    </div>
+  </div>
+  <div id="chosen"></div>
+  <div class="summary">
+    <span id="count" role="status" aria-live="polite">89 recipes</span>
+    <button id="reset-filters" type="button" disabled>Clear filters</button>
+    <a href="#safety">Safety before mixing</a>
+  </div>
+  <p id="base-note" hidden>Matches include the ingredients in prepared bases. White and clear glue slime use the <a href="#glue--school-glue-and-borax">classic borax recipe</a> here.</p>
+  </div>
+  <div class="recipe-list">
+    <table aria-labelledby="finder-title" id="recipe-table">
+      <thead><tr>
+        <th scope="col" aria-sort="none"><button id="sort-name" type="button">Slime name <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 16V4m-3 3 3-3 3 3M14 4v12m-3-3 3 3 3-3"/></svg></button></th>
+        <th scope="col">Key ingredients</th>
+        <th scope="col" class="feel">Texture &amp; effects</th>
+        <th scope="col" class="go"><span class="sr-only">Recipe link</span></th>
+      </tr></thead>
+      <tbody><tr data-aliases="PVA slime, classic slime, Gak, flubber, borax slime, glue slime"><td><a href="#glue--school-glue-and-borax"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#68e5a1"><use href="#classic"/></svg><span><span class="recipe-name">Classic white slime</span><span class="compact-feel">Stretchy, smooth and opaque</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white school glue</button><button type="button" aria-pressed="false">borax</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Stretchy, smooth and opaque</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="frosting slime"><td><a href="#textures--slay-and-butter"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffdb75"><use href="#butter"/></svg><span><span class="recipe-name">Butter slime</span><span class="compact-feel">Spreads in smooth ridges</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">soft air-dry clay</button></div></td><td class="feel">Spreads in smooth ridges</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="goop, magic mud, cornflour slime, cornstarch slime"><td><a href="#kitchen--oobleck"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#bea6ff"><use href="#oobleck"/></svg><span><span class="recipe-name">Oobleck</span><span class="compact-feel">Firm on impact, runny at rest</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">cornstarch</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Firm on impact, runny at rest</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="drizzle slime"><td><a href="#textures--cloud-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#a7dbff"><use href="#cloud"/></svg><span><span class="recipe-name">Cloud slime</span><span class="compact-feel">Fluffy, slow falling strands</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">instant snow</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Fluffy, slow falling strands</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="shaving foam slime, shaving cream slime"><td><a href="#textures--fluffy-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffaec6"><use href="#fluffy"/></svg><span><span class="recipe-name">Fluffy slime</span><span class="compact-feel">Airy, springy peaks</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white school glue</button><button type="button" aria-pressed="false">water</button><button type="button" aria-pressed="false">baking soda</button><button type="button" aria-pressed="false">shaving foam</button><button type="button" aria-pressed="false">borate contact lens solution</button></div></td><td class="feel">Airy, springy peaks</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="crystal slime, glass slime, clear PVA slime"><td><a href="#glue--clear-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#80e3da"><use href="#clear"/></svg><span><span class="recipe-name">Clear slime</span><span class="compact-feel">Glossy, transparent stretch</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear school glue</button><button type="button" aria-pressed="false">borax</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Glossy, transparent stretch</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases=""><td><a href="#textures--bingsu-and-snow-fizz"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffb68e"><use href="#crunchy"/></svg><span><span class="recipe-name">Bingsu slime</span><span class="compact-feel">Papery crackle</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">bingsu beads</button></div></td><td class="feel">Papery crackle</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="space slime"><td><a href="#effects--marbled-rainbow-and-galaxy"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#c7b1ff"><use href="#glitter"/></svg><span><span class="recipe-name">Galaxy slime</span><span class="compact-feel">Swirls of sparkling color</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">food coloring</button><button type="button" aria-pressed="false">glitter slime</button></div></td><td class="feel">Swirls of sparkling color</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="blended agar, spreadable agar"><td><a href="#gels--agar-jelly-and-fluid-gel"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#68e5a1"><use href="#swirl"/></svg><span><span class="recipe-name">Agar fluid gel</span><span class="compact-feel">Smooth, holds a swirled ridge</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">agar powder</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Smooth, holds a swirled ridge</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="agar agar, crush jelly"><td><a href="#gels--agar-jelly-and-fluid-gel"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffdb75"><use href="#jelly"/></svg><span><span class="recipe-name">Agar jelly</span><span class="compact-feel">Brittle gel that breaks apart</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">agar powder</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Brittle gel that breaks apart</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="alginate slime, spherification, popping boba"><td><a href="#gels--alginate-worms-and-blobs"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#bea6ff"><use href="#jelly"/></svg><span><span class="recipe-name">Alginate worms and blobs</span><span class="compact-feel">Firm skin, liquid center</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">sodium alginate</button><button type="button" aria-pressed="false">calcium chloride</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Firm skin, liquid center</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="arrowroot starch slime, arrowroot flour oobleck"><td><a href="#kitchen--other-starch-ooblecks"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#a7dbff"><use href="#oobleck"/></svg><span><span class="recipe-name">Arrowroot oobleck</span><span class="compact-feel">Drips in soft clumps</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">arrowroot starch</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Drips in soft clumps</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="layered slime"><td><a href="#effects--avalanche"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffaec6"><use href="#swirl"/></svg><span><span class="recipe-name">Avalanche slime</span><span class="compact-feel">Slow, cascading layers</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">food coloring</button></div></td><td class="feel">Slow, cascading layers</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="sabja slime, sweet basil slime"><td><a href="#kitchen--basil-seed-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#80e3da"><use href="#classic"/></svg><span><span class="recipe-name">Basil seed slime</span><span class="compact-feel">Pulls into speckled sheets</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">sweet basil seeds</button><button type="button" aria-pressed="false">cornstarch</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Pulls into speckled sheets</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="mini block slime"><td><a href="#textures--bead-slimes"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffb68e"><use href="#crunchy"/></svg><span><span class="recipe-name">Block bead slime</span><span class="compact-feel">Angular, firm crunch</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">plastic block beads</button></div></td><td class="feel">Angular, firm crunch</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="popping slime, clicky slime, noise putty"><td><a href="#effects--popping-bubble-and-noise-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#c7b1ff"><use href="#bubbles"/></svg><span><span class="recipe-name">Bubble pop slime</span><span class="compact-feel">Air pockets pop when pressed</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">thick and glossy slime</button></div></td><td class="feel">Air pockets pop when pressed</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="butter snowfizz"><td><a href="#textures--hybrids-and-kits"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#68e5a1"><use href="#butter"/></svg><span><span class="recipe-name">Butter × snow fizz</span><span class="compact-feel">Creamy with a muted crackle</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">soft air-dry clay</button><button type="button" aria-pressed="false">plastic snow flakes</button></div></td><td class="feel">Creamy with a muted crackle</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="soaked chia, chia mucilage"><td><a href="#kitchen--chia-seed-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffdb75"><use href="#jelly"/></svg><span><span class="recipe-name">Chia seed gel</span><span class="compact-feel">Slippery with tiny seed centers</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">chia seeds</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Slippery with tiny seed centers</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="chia starch slime"><td><a href="#kitchen--chia-seed-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#bea6ff"><use href="#oobleck"/></svg><span><span class="recipe-name">Chia seed slime</span><span class="compact-feel">Speckled, slow-flowing folds</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">chia seeds</button><button type="button" aria-pressed="false">cornstarch</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Speckled, slow-flowing folds</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="cornstarch butter slime"><td><a href="#textures--slay-and-butter"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#a7dbff"><use href="#butter"/></svg><span><span class="recipe-name">Clay-free butter slime</span><span class="compact-feel">Matte, thick spread</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">cornstarch</button></div></td><td class="feel">Matte, thick spread</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="ghost mud, toilet paper slime, soap pulp"><td><a href="#soap--clean-mud"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffaec6"><use href="#cloud"/></svg><span><span class="recipe-name">Clean mud</span><span class="compact-feel">Soft, moldable paper pulp</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">toilet paper</button><button type="button" aria-pressed="false">bar soap</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Soft, moldable paper pulp</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="crystal clear slime, clear saline slime"><td><a href="#glue--clear-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#80e3da"><use href="#clear"/></svg><span><span class="recipe-name">Clear contact solution slime</span><span class="compact-feel">Clear, stretchy film</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear school glue</button><button type="button" aria-pressed="false">baking soda</button><button type="button" aria-pressed="false">borate contact lens solution</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Clear, stretchy film</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="cloud crème, cloud creme, snow butter"><td><a href="#textures--cloud-cream-and-cloud-dough"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffb68e"><use href="#cloud"/></svg><span><span class="recipe-name">Cloud cream slime</span><span class="compact-feel">Soft, creamy swirls</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">instant snow</button><button type="button" aria-pressed="false">water</button><button type="button" aria-pressed="false">soft air-dry clay</button></div></td><td class="feel">Soft, creamy swirls</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases=""><td><a href="#textures--cloud-cream-and-cloud-dough"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#c7b1ff"><use href="#butter"/></svg><span><span class="recipe-name">Cloud dough slime</span><span class="compact-feel">Dense, holds a scoop</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">instant snow</button><button type="button" aria-pressed="false">water</button><button type="button" aria-pressed="false">soft air-dry clay</button></div></td><td class="feel">Dense, holds a scoop</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="nebula slime"><td><a href="#textures--hybrids-and-kits"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#68e5a1"><use href="#swirl"/></svg><span><span class="recipe-name">Cloud over clear</span><span class="compact-feel">Light, softly grainy layers</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">instant snow</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Light, softly grainy layers</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="milk slime"><td><a href="#kitchen--condensed-milk-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffdb75"><use href="#butter"/></svg><span><span class="recipe-name">Condensed milk slime</span><span class="compact-feel">Thick, sticky ribbons</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">sweetened condensed milk</button><button type="button" aria-pressed="false">cornstarch</button><button type="button" aria-pressed="false">sugar</button></div></td><td class="feel">Thick, sticky ribbons</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="conditioner cloud dough, conditioner slime"><td><a href="#soap--conditioner-and-lotion-dough"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#bea6ff"><use href="#cloud"/></svg><span><span class="recipe-name">Conditioner dough</span><span class="compact-feel">Soft, smooth and moldable</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">hair conditioner</button><button type="button" aria-pressed="false">cornstarch</button></div></td><td class="feel">Soft, smooth and moldable</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="contact lens slime, saline slime"><td><a href="#glue--contact-lens-solution"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#a7dbff"><use href="#classic"/></svg><span><span class="recipe-name">Contact solution slime</span><span class="compact-feel">Soft, stretchy sheets</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white school glue</button><button type="button" aria-pressed="false">baking soda</button><button type="button" aria-pressed="false">borate contact lens solution</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Soft, stretchy sheets</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="cornstarch paste, cooked cornflour slime"><td><a href="#kitchen--cooked-starch-goo"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffaec6"><use href="#classic"/></svg><span><span class="recipe-name">Cooked starch goo</span><span class="compact-feel">Glossy paste that holds a trail</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">cornstarch</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Glossy paste that holds a trail</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="cornstarch and glue slime, glue putty"><td><a href="#glue--cornstarch-and-glue"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#80e3da"><use href="#butter"/></svg><span><span class="recipe-name">Cornstarch glue dough</span><span class="compact-feel">Moldable, short pull</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">school glue</button><button type="button" aria-pressed="false">cornstarch</button></div></td><td class="feel">Moldable, short pull</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="clay kit"><td><a href="#textures--slay-and-butter"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffb68e"><use href="#butter"/></svg><span><span class="recipe-name">DIY clay slime</span><span class="compact-feel">Squishable, softens as mixed</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">soft air-dry clay</button></div></td><td class="feel">Squishable, softens as mixed</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="slime drizzle kit"><td><a href="#textures--hybrids-and-kits"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#c7b1ff"><use href="#swirl"/></svg><span><span class="recipe-name">DIY topping kit</span><span class="compact-feel">Smooth, layered ribbons</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">clear glue slime</button></div></td><td class="feel">Smooth, layered ribbons</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="clay slice slime"><td><a href="#textures--bingsu-and-snow-fizz"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#68e5a1"><use href="#crunchy"/></svg><span><span class="recipe-name">Fimo crunch</span><span class="compact-feel">Flat, sliding crunch</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">finished polymer clay slices</button></div></td><td class="feel">Flat, sliding crunch</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="fishbowl bead slime"><td><a href="#textures--bead-slimes"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffdb75"><use href="#crunchy"/></svg><span><span class="recipe-name">Fishbowl slime</span><span class="compact-feel">Smooth, sliding clicks</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">flat plastic beads</button></div></td><td class="feel">Smooth, sliding clicks</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="fizzing slime, volcano experiment"><td><a href="#effects--fizzing-volcano-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#bea6ff"><use href="#bubbles"/></svg><span><span class="recipe-name">Fizzing oobleck</span><span class="compact-feel">Thick puddle with tiny bubbles</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">cornstarch</button><button type="button" aria-pressed="false">water</button><button type="button" aria-pressed="false">baking soda</button><button type="button" aria-pressed="false">vinegar</button></div></td><td class="feel">Thick puddle with tiny bubbles</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="flax seed slime, linseed slime"><td><a href="#kitchen--flaxseed-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#a7dbff"><use href="#classic"/></svg><span><span class="recipe-name">Flaxseed slime</span><span class="compact-feel">Slippery seeds in a slow pull</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">whole flaxseeds</button><button type="button" aria-pressed="false">xanthan gum</button><button type="button" aria-pressed="false">cornstarch</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Slippery seeds in a slow pull</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="foam bead slime"><td><a href="#textures--floam"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffaec6"><use href="#crunchy"/></svg><span><span class="recipe-name">Floam</span><span class="compact-feel">Bumpy, soft crackle</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">foam beads</button></div></td><td class="feel">Bumpy, soft crackle</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="black light slime, glowing oobleck"><td><a href="#effects--glow-and-fluorescence"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#80e3da"><use href="#oobleck"/></svg><span><span class="recipe-name">Fluorescent oobleck</span><span class="compact-feel">Firms on impact, glows under UV</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">cornstarch</button><button type="button" aria-pressed="false">tonic water</button></div></td><td class="feel">Firms on impact, glows under UV</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="boba bead slime"><td><a href="#textures--bead-slimes"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffb68e"><use href="#crunchy"/></svg><span><span class="recipe-name">Frogspawn slime</span><span class="compact-feel">Chunky, distinct clacks</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">large round acrylic beads</button></div></td><td class="feel">Chunky, distinct clacks</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="Starburst slime, fruit candy putty"><td><a href="#kitchen--taffy-and-fruit-chews"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#c7b1ff"><use href="#swirl"/></svg><span><span class="recipe-name">Fruit chew slime</span><span class="compact-feel">Firm putty that pulls in bands</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">fruit chews</button><button type="button" aria-pressed="false">vegetable oil</button><button type="button" aria-pressed="false">powdered sugar</button></div></td><td class="feel">Firm putty that pulls in bands</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="fake snot, gelatine slime"><td><a href="#kitchen--gelatin-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#68e5a1"><use href="#jelly"/></svg><span><span class="recipe-name">Gelatin slime</span><span class="compact-feel">Sticky, springy threads</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">unflavored gelatin</button><button type="button" aria-pressed="false">light corn syrup</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Sticky, springy threads</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="glimmer bead slime"><td><a href="#textures--bead-slimes"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffdb75"><use href="#glitter"/></svg><span><span class="recipe-name">Glimmer slime</span><span class="compact-feel">Sparkly, fine crunch</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">sparkling plastic beads</button></div></td><td class="feel">Sparkly, fine crunch</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="sparkle slime"><td><a href="#effects--glitter-metallic-and-pearl"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#bea6ff"><use href="#glitter"/></svg><span><span class="recipe-name">Glitter slime</span><span class="compact-feel">Sparkles in a stretchy gel</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">glitter glue</button><button type="button" aria-pressed="false">baking soda</button><button type="button" aria-pressed="false">borate contact lens solution</button></div></td><td class="feel">Sparkles in a stretchy gel</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="glow slime, phosphorescent slime"><td><a href="#effects--glow-and-fluorescence"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#a7dbff"><use href="#glitter"/></svg><span><span class="recipe-name">Glow-in-the-dark slime</span><span class="compact-feel">Stretchy with a fading glow</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">glow glue</button><button type="button" aria-pressed="false">baking soda</button><button type="button" aria-pressed="false">borate contact lens solution</button></div></td><td class="feel">Stretchy with a fading glow</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="glycerine starch dough"><td><a href="#glue--cornstarch-and-glue"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffaec6"><use href="#butter"/></svg><span><span class="recipe-name">Glycerin glue dough</span><span class="compact-feel">Soft, flexible dough</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">school glue</button><button type="button" aria-pressed="false">vegetable glycerin</button><button type="button" aria-pressed="false">cornstarch</button></div></td><td class="feel">Soft, flexible dough</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="hydrated guar, guar goo"><td><a href="#gels--guar-gum"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#80e3da"><use href="#classic"/></svg><span><span class="recipe-name">Guar gum slime</span><span class="compact-feel">Smooth, slippery pour</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">guar gum</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Smooth, slippery pour</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="gummy bear slime, gummy putty"><td><a href="#kitchen--gummy-candy-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffb68e"><use href="#jelly"/></svg><span><span class="recipe-name">Gummy candy slime</span><span class="compact-feel">Dense, sticky pull</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">gelatin gummy bears</button><button type="button" aria-pressed="false">cornstarch</button><button type="button" aria-pressed="false">powdered sugar</button></div></td><td class="feel">Dense, sticky pull</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="thermochromic slime, mood slime, color changing slime"><td><a href="#effects--heat-and-sunlight"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#c7b1ff"><use href="#swirl"/></svg><span><span class="recipe-name">Heat-sensitive slime</span><span class="compact-feel">Changes color with warmth</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">thermochromic glue</button><button type="button" aria-pressed="false">slime activator</button></div></td><td class="feel">Changes color with warmth</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="crust slime"><td><a href="#effects--avalanche"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#68e5a1"><use href="#cloud"/></svg><span><span class="recipe-name">Iceberg slime</span><span class="compact-feel">Crackly skin over soft slime</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">fluffy slime</button></div></td><td class="feel">Crackly skin over soft slime</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="sorbet slime"><td><a href="#textures--jelly-and-icee"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffdb75"><use href="#cloud"/></svg><span><span class="recipe-name">Icee slime</span><span class="compact-feel">Soft slush with a fine sizzle</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">instant snow</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Soft slush with a fine sizzle</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="iota milk jelly"><td><a href="#gels--carrageenan"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#bea6ff"><use href="#jelly"/></svg><span><span class="recipe-name">Iota carrageenan gel</span><span class="compact-feel">Springy, bendable gel</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">iota carrageenan</button><button type="button" aria-pressed="false">dairy milk</button></div></td><td class="feel">Springy, bendable gel</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="sponge cube slime"><td><a href="#textures--jelly-cubes"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#a7dbff"><use href="#jelly"/></svg><span><span class="recipe-name">Jelly cube slime</span><span class="compact-feel">Squishy, crushable pockets</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">soft foam cubes</button></div></td><td class="feel">Squishy, crushable pockets</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases=""><td><a href="#textures--jelly-and-icee"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffaec6"><use href="#jelly"/></svg><span><span class="recipe-name">Jelly slime</span><span class="compact-feel">Grainy, gummy bounce</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">instant snow</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Grainy, gummy bounce</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="jelly bingsu slime"><td><a href="#textures--hybrids-and-kits"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#80e3da"><use href="#jelly"/></svg><span><span class="recipe-name">Jelly × bingsu</span><span class="compact-feel">Gummy with a papery crunch</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">instant snow</button><button type="button" aria-pressed="false">water</button><button type="button" aria-pressed="false">bingsu beads</button></div></td><td class="feel">Gummy with a papery crunch</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases=""><td><a href="#textures--jiggly-and-water-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffb68e"><use href="#jelly"/></svg><span><span class="recipe-name">Jiggly slime</span><span class="compact-feel">Soft, springy wobble</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Soft, springy wobble</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="kappa milk jelly"><td><a href="#gels--carrageenan"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#c7b1ff"><use href="#jelly"/></svg><span><span class="recipe-name">Kappa carrageenan gel</span><span class="compact-feel">Firm gel with a brittle break</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">kappa carrageenan</button><button type="button" aria-pressed="false">dairy milk</button></div></td><td class="feel">Firm gel with a brittle break</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="lambda thickened milk"><td><a href="#gels--carrageenan"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#68e5a1"><use href="#classic"/></svg><span><span class="recipe-name">Lambda carrageenan slime</span><span class="compact-feel">Thick but still pourable</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">lambda carrageenan</button><button type="button" aria-pressed="false">dairy milk</button></div></td><td class="feel">Thick but still pourable</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="lotion cloud dough, lotion slime"><td><a href="#soap--conditioner-and-lotion-dough"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffdb75"><use href="#cloud"/></svg><span><span class="recipe-name">Lotion dough</span><span class="compact-feel">Creamy, holds a thumbprint</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">body lotion</button><button type="button" aria-pressed="false">cornstarch</button></div></td><td class="feel">Creamy, holds a thumbprint</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="two-tone slime"><td><a href="#effects--marbled-rainbow-and-galaxy"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#bea6ff"><use href="#swirl"/></svg><span><span class="recipe-name">Marbled slime</span><span class="compact-feel">Streaks of contrasting color</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">food coloring</button></div></td><td class="feel">Streaks of contrasting color</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="marshmallow fluff slime, marshmallow cream slime"><td><a href="#kitchen--marshmallow-creme-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#a7dbff"><use href="#fluffy"/></svg><span><span class="recipe-name">Marshmallow creme slime</span><span class="compact-feel">Soft, stretchy ribbons</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">marshmallow creme</button><button type="button" aria-pressed="false">powdered sugar</button></div></td><td class="feel">Soft, stretchy ribbons</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="marshmallow putty"><td><a href="#kitchen--marshmallow-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffaec6"><use href="#fluffy"/></svg><span><span class="recipe-name">Marshmallow slime</span><span class="compact-feel">Fluffy putty that firms up</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">marshmallows</button><button type="button" aria-pressed="false">vegetable oil</button><button type="button" aria-pressed="false">cornstarch</button></div></td><td class="feel">Fluffy putty that firms up</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="silver slime, gold slime"><td><a href="#effects--glitter-metallic-and-pearl"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#80e3da"><use href="#swirl"/></svg><span><span class="recipe-name">Metallic slime</span><span class="compact-feel">Shiny, rippling folds</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">metallic glue</button><button type="button" aria-pressed="false">clear school glue</button><button type="button" aria-pressed="false">slime activator</button></div></td><td class="feel">Shiny, rippling folds</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="micro floam"><td><a href="#textures--floam"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffb68e"><use href="#crunchy"/></svg><span><span class="recipe-name">Microfloam</span><span class="compact-feel">Fine, even bumps</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">tiny foam beads</button></div></td><td class="feel">Fine, even bumps</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="duo slime, swirl slime"><td><a href="#textures--hybrids-and-kits"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#c7b1ff"><use href="#swirl"/></svg><span><span class="recipe-name">Microfloam swirl</span><span class="compact-feel">Smooth stripes, fine bumps</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">tiny foam beads</button></div></td><td class="feel">Smooth stripes, fine bumps</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="pearlescent slime"><td><a href="#effects--glitter-metallic-and-pearl"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#68e5a1"><use href="#classic"/></svg><span><span class="recipe-name">Pearl slime</span><span class="compact-feel">Soft, shifting shimmer</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">pearlescent glue</button><button type="button" aria-pressed="false">slime activator</button></div></td><td class="feel">Soft, shifting shimmer</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="potato oobleck"><td><a href="#kitchen--other-starch-ooblecks"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffdb75"><use href="#oobleck"/></svg><span><span class="recipe-name">Potato starch oobleck</span><span class="compact-feel">Firms up, then slips like silk</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">potato starch</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Firms up, then slips like silk</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="fiber slime, fibre slime, Metamucil slime"><td><a href="#kitchen--psyllium-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#bea6ff"><use href="#jelly"/></svg><span><span class="recipe-name">Psyllium slime</span><span class="compact-feel">Translucent and jiggly</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">psyllium husk powder</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Translucent and jiggly</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="pudding slime, pudding dough"><td><a href="#kitchen--pudding-putty"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#a7dbff"><use href="#butter"/></svg><span><span class="recipe-name">Pudding putty</span><span class="compact-feel">Soft dough that holds a print</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">instant pudding mix</button><button type="button" aria-pressed="false">cornstarch</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Soft dough that holds a print</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="unicorn slime"><td><a href="#effects--marbled-rainbow-and-galaxy"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffaec6"><use href="#swirl"/></svg><span><span class="recipe-name">Rainbow slime</span><span class="compact-feel">Bright, striped ribbons</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">food coloring</button></div></td><td class="feel">Bright, striped ribbons</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases=""><td><a href="#textures--sand-and-stone"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#80e3da"><use href="#crunchy"/></svg><span><span class="recipe-name">Sand slime</span><span class="compact-feel">Gritty with an even drag</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">school glue</button><button type="button" aria-pressed="false">damp play sand</button><button type="button" aria-pressed="false">slime activator</button></div></td><td class="feel">Gritty with an even drag</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="xanthan putty, seedless slime"><td><a href="#gels--seedless-starch-putty"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffb68e"><use href="#butter"/></svg><span><span class="recipe-name">Seedless starch putty</span><span class="compact-feel">Kneadable, slowly slumps</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">xanthan gum</button><button type="button" aria-pressed="false">cornstarch</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Kneadable, slowly slumps</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="salt slime, shampoo slime"><td><a href="#soap--shampoo-and-salt"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#c7b1ff"><use href="#clear"/></svg><span><span class="recipe-name">Shampoo and salt</span><span class="compact-feel">Can thicken or turn runny</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">shampoo</button><button type="button" aria-pressed="false">table salt</button></div></td><td class="feel">Can thicken or turn runny</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="shampoo and cornstarch slime"><td><a href="#soap--shampoo-slime-dough"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#68e5a1"><use href="#oobleck"/></svg><span><span class="recipe-name">Shampoo slime dough</span><span class="compact-feel">Glossy dough that slowly flows</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">shampoo</button><button type="button" aria-pressed="false">cornstarch</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Glossy dough that slowly flows</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="slight clay slime"><td><a href="#textures--slay-and-butter"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffdb75"><use href="#butter"/></svg><span><span class="recipe-name">Slay slime</span><span class="compact-feel">Satiny, long bubbly stretches</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">soft air-dry clay</button></div></td><td class="feel">Satiny, long bubbly stretches</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="slush bead slime"><td><a href="#textures--bead-slimes"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#bea6ff"><use href="#crunchy"/></svg><span><span class="recipe-name">Slushee slime</span><span class="compact-feel">Small, firm bumps</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">slushee beads</button></div></td><td class="feel">Small, firm bumps</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="snowfizz slime"><td><a href="#textures--bingsu-and-snow-fizz"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#a7dbff"><use href="#crunchy"/></svg><span><span class="recipe-name">Snow fizz slime</span><span class="compact-feel">Coarse crunch, tiny pops</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white glue slime</button><button type="button" aria-pressed="false">plastic snow flakes</button></div></td><td class="feel">Coarse crunch, tiny pops</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="bar soap slime, soap shavings slime"><td><a href="#soap--soap-flake-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffaec6"><use href="#clear"/></svg><span><span class="recipe-name">Soap flake slime</span><span class="compact-feel">Slippery ropes or soft gel</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">bar soap</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Slippery ropes or soft gel</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="jelly soap, body wash jelly"><td><a href="#soap--soap-jelly"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#80e3da"><use href="#jelly"/></svg><span><span class="recipe-name">Soap jelly</span><span class="compact-feel">Wobbles and tears when pulled</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">unflavored gelatin</button><button type="button" aria-pressed="false">body wash</button><button type="button" aria-pressed="false">vegetable glycerin</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Wobbles and tears when pulled</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="nonpareil slime"><td><a href="#textures--bead-slimes"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffb68e"><use href="#crunchy"/></svg><span><span class="recipe-name">Sugar bead slime</span><span class="compact-feel">Fine, sandy crust</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">tiny round plastic beads</button></div></td><td class="feel">Fine, sandy crust</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="photochromic slime, UV slime, color changing slime"><td><a href="#effects--heat-and-sunlight"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#c7b1ff"><use href="#swirl"/></svg><span><span class="recipe-name">Sun slime</span><span class="compact-feel">Changes color in sunlight</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">photochromic glue</button><button type="button" aria-pressed="false">slime activator</button></div></td><td class="feel">Changes color in sunlight</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="saltwater taffy slime"><td><a href="#kitchen--taffy-and-fruit-chews"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#68e5a1"><use href="#swirl"/></svg><span><span class="recipe-name">Taffy slime</span><span class="compact-feel">Soft, stretchy candy folds</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">saltwater taffy</button><button type="button" aria-pressed="false">powdered sugar</button></div></td><td class="feel">Soft, stretchy candy folds</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="tapioca starch slime, tapioca flour oobleck"><td><a href="#kitchen--other-starch-ooblecks"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffdb75"><use href="#oobleck"/></svg><span><span class="recipe-name">Tapioca oobleck</span><span class="compact-feel">Crumbly under pressure</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">tapioca starch</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Crumbly under pressure</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="T&amp;G, TNG, thickie, thicky slime"><td><a href="#textures--thick-and-glossy"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#bea6ff"><use href="#classic"/></svg><span><span class="recipe-name">Thick and glossy slime</span><span class="compact-feel">Dense, shiny, slow to slump</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">white school glue</button><button type="button" aria-pressed="false">bottled slime activator</button></div></td><td class="feel">Dense, shiny, slow to slump</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="activator slime, Magical Liquid slime"><td><a href="#glue--bottled-activator"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#a7dbff"><use href="#classic"/></svg><span><span class="recipe-name">Two-ingredient glue slime</span><span class="compact-feel">Smooth, cohesive stretch</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">school glue</button><button type="button" aria-pressed="false">bottled slime activator</button></div></td><td class="feel">Smooth, cohesive stretch</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases=""><td><a href="#textures--jiggly-and-water-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffaec6"><use href="#clear"/></svg><span><span class="recipe-name">Water slime</span><span class="compact-feel">Loose, rippling puddle</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">clear glue slime</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Loose, rippling puddle</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="bar soap foam"><td><a href="#soap--soap-flake-slime"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#80e3da"><use href="#bubbles"/></svg><span><span class="recipe-name">Whipped soap flakes</span><span class="compact-feel">Frothy and light</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">bar soap</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Frothy and light</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="bubble foam, hand soap foam"><td><a href="#soap--whipped-soap-foam"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#ffb68e"><use href="#bubbles"/></svg><span><span class="recipe-name">Whipped soap foam</span><span class="compact-feel">Airy peaks of tiny bubbles</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">foaming hand soap</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Airy peaks of tiny bubbles</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="elastic gum blend, carob bean gum gel"><td><a href="#gels--elastic-gum-blends"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#c7b1ff"><use href="#jelly"/></svg><span><span class="recipe-name">Xanthan and locust bean gel</span><span class="compact-feel">Elastic, springy sheet</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">xanthan gum</button><button type="button" aria-pressed="false">locust bean gum</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Elastic, springy sheet</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr>
+<tr data-aliases="xanthan goo, xanthan gel"><td><a href="#gels--xanthan-gum"><svg class="sample" aria-hidden="true" viewBox="0 0 62 50" fill="#68e5a1"><use href="#clear"/></svg><span><span class="recipe-name">Xanthan gum slime</span><span class="compact-feel">Stringy drips, easy to stir</span></span></a></td><td><div class="ingredients"><button type="button" aria-pressed="false">xanthan gum</button><button type="button" aria-pressed="false">water</button></div></td><td class="feel">Stringy drips, easy to stir</td><td class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></td></tr></tbody>
+    </table>
+    <div id="empty-recipes" hidden>
+      <strong>No matching slimes</strong>
+      <p>Try a shorter name or remove an ingredient.</p>
+      <button type="button" id="start-over">Show all recipes</button>
+    </div>
+  </div>
+  <p id="picker-help">Select ingredients to find recipes that use all of them. White and clear glue slime refer to the <a href="#glue--school-glue-and-borax">classic borax base</a> here. Check each recipe for quantities, alternatives and precautions.</p>
+</section>
+
+<article id="README"><div class="vol">00 / About this guide</div><h1 id="README--the-slime-encyclopedia">The slime encyclopedia</h1>
 <p>Pull glue slime slowly and you can stretch it into a window. Tap oobleck and a puddle feels solid. Leave a ball of Silly Putty on a tray and come back to a pancake. This is a field guide to what gives each material its feel, how people make it and what to try when a batch behaves differently than expected.</p>
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgMzMyIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+VGhyZWUgbWF0ZXJpYWxzIG9uIHR3byB0aW1lIHNjYWxlczwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPlN0cmV0Y2ggZ2x1ZSBzbGltZSBzbG93bHkgYW5kIGl0IG1ha2VzIGEgcmliYm9uLiBUdWcgYW5kIGl0IHRlYXJzLiBTdGlyIG9vYmxlY2sgc2xvd2x5IGFuZCBpdCBmbG93cy4gVGFwIGl0IGFuZCBncmFpbnMgamFtLiBTaWxpY29uZSBwdXR0eSBzcHJlYWRzIHNsb3dseSBidXQgYm91bmNlcyBvbiBpbXBhY3QuPC9kZXNjPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnZWwiIHgyPSIuNCIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjOTFlZDk5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmFiYjk2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjb3JuIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZlOGFhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZiZDU1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJndW0iIGN4PSIuMzUiIGN5PSIuMjUiIHI9Ii44Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmYzFhYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y0N2I4OCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxnIGlkPSJ0cmF5IiBzdHJva2U9IiMyNzQwM2YiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgIDxwYXRoIGQ9Ik0tMTAxIDBIMTAxTDg5IDIzSC04OVoiIGZpbGw9InVybCgjY29ybikiLz4KICAgICAgPGVsbGlwc2Ugcng9IjEwMSIgcnk9IjEzIiBmaWxsPSIjZmZlNzljIi8+CiAgICA8L2c+CiAgICA8ZyBpZD0iYmFsbCI+CiAgICAgIDxjaXJjbGUgcj0iMjYiIGZpbGw9InVybCgjZ3VtKSIgc3Ryb2tlPSIjMjc0MDNmIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgICAgPHBhdGggZD0iTS0xNiAtNlEtMTMgLTE1IC01IC0xNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgICA8L2c+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5NjAiIGhlaWdodD0iMzMyIiByeD0iMjAiIGZpbGw9IiNmNmY1ZWQiLz4KICA8cGF0aCBzdHJva2U9IiNjOWQ0Y2MiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTMyMCAxOFYzMTRNNjQwIDE4VjMxNCIvPgogIDxnIGZpbGw9IiMyMDNjM2EiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyNiI+CiAgICA8dGV4dCB4PSIxNjAiIHk9IjQyIj5HbHVlIHNsaW1lPC90ZXh0PgogICAgPHRleHQgeD0iNDgwIiB5PSI0MiI+T29ibGVjazwvdGV4dD4KICAgIDx0ZXh0IHg9IjgwMCIgeT0iNDIiPlNpbGljb25lIHB1dHR5PC90ZXh0PgogIDwvZz4KICA8ZyBzdHJva2U9IiMyNzQwM2YiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIj4KICAgIDxwYXRoIGZpbGw9InVybCgjZ2VsKSIgZD0iTTQ1IDgzUTQ5IDYzIDc4IDc2UTE1NiAxMTggMjQwIDc2QzI3OCA1NiAyOTAgMTEzIDI0NiAxMDdRMTY1IDEzNSA3MCAxMDhRNDAgMTEzIDQ1IDgzWiIvPgogICAgPHBhdGggc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNNTkgODRRNjMgNzkgNzQgODRNOTIgOTFRMTMwIDEwNyAxNTMgMTA1Ii8+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI2dlbCkiIGQ9Ik00MiAyMzBRMzUgMTkzIDgyIDIwN0wxMzggMjIxTDEyOCAyMzBMMTQxIDI0Nkw3OSAyNDFRNDMgMjU4IDQyIDIzMFpNMjc4IDIzMFEyODUgMTkzIDIzOCAyMDdMMTgyIDIyMUwxOTIgMjMwTDE3OSAyNDZMMjQxIDI0MVEyNzcgMjU4IDI3OCAyMzBaIi8+CiAgICA8cGF0aCBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik01NSAyMjBRNjAgMjEzIDc0IDIxNU0yMjcgMjE5TDI0NiAyMTQiLz4KICAgIDxwYXRoIGQ9Ik0xNTQgMjAwTDE0OSAxODVNMTY4IDIwMEwxNzcgMTg2TTE1OCAyNTNMMTUzIDI2NyIvPgogICAgPHVzZSBocmVmPSIjdHJheSIgeD0iNDgwIiB5PSI5NCIvPgogICAgPHBhdGggZD0iTTQ3NyA5Nkw1MjMgNTZRNTM3IDUyIDUzMiA2NUw0OTkgOTYiIGZpbGw9IiNmNmY1ZWQiLz4KICAgIDxwYXRoIGQ9Ik00MzEgOTNDNDA4IDEwMiA0OTggMTA5IDUxOCA5Nk00NDIgODRMNDMxIDkzTDQ0OCA5NiIvPgogICAgPHVzZSBocmVmPSIjdHJheSIgeD0iNDgwIiB5PSIyMjkiLz4KICAgIDxwYXRoIGZpbGw9IiNmNmY1ZWQiIGQ9Ik00NjcgMTg4VjIxM1E0ODAgMjI5IDQ5MyAyMTNWMTg4Ii8+CiAgICA8cGF0aCBkPSJNNDQ4IDIwNUw0MzYgMTkzTTUxMiAyMDVMNTI0IDE5M000NDUgMjE2TDQyNSAyMTJNNTE1IDIxNkw1MzUgMjEyIi8+CiAgICA8cGF0aCBkPSJNNDQ3IDI0M0w0NTggMjM1TDQ3MCAyNDRMNDgyIDIzNUw0OTQgMjQ0TDUwNiAyMzVMNTE3IDI0MyIgc3Ryb2tlPSIjOWE1YjE5Ii8+CiAgICA8cGF0aCBkPSJNNjk1IDExNkg5MDVNNjk1IDI1OEg5MDUiLz4KICAgIDxwYXRoIGZpbGw9InVybCgjZ3VtKSIgZD0iTTcwNSAxMTRDNjk3IDgzIDc0OSA3NyA3OTkgNzdTOTAwIDg0IDg5NSAxMTRaIi8+CiAgICA8cGF0aCBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik03MzMgOTRRNzQ0IDg4IDc2NyA4NyIvPgogICAgPHBhdGggZD0iTTcxMyAxODdRNzM1IDI3MyA3NzUgMjQ0UTgyOSAxNDIgODg3IDIyMSIgc3Ryb2tlLWRhc2hhcnJheT0iNSA4Ii8+CiAgICA8dXNlIGhyZWY9IiNiYWxsIiB4PSI4MzQiIHk9IjE5MyIvPgogICAgPHBhdGggZD0iTTc0MCAyNDlMNzMwIDI0ME03NzggMjUwTDc5MSAyNDBNODg2IDIwNUw4ODkgMjI1TDg3MSAyMjEiLz4KICA8L2c+CiAgPGcgZmlsbD0iIzIwM2MzYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIxIj4KICAgIDx0ZXh0IHg9IjE2MCIgeT0iMTUzIj5TbG93IHB1bGwgwrcgc3RyZXRjaGVzPC90ZXh0PgogICAgPHRleHQgeD0iNDgwIiB5PSIxNTMiPlNsb3cgc3RpciDCtyBmbG93czwvdGV4dD4KICAgIDx0ZXh0IHg9IjgwMCIgeT0iMTUzIj5MZWZ0IGFsb25lIMK3IHNwcmVhZHM8L3RleHQ+CiAgICA8dGV4dCB4PSIxNjAiIHk9IjMwMyI+UXVpY2sgdHVnIMK3IHRlYXJzPC90ZXh0PgogICAgPHRleHQgeD0iNDgwIiB5PSIzMDMiPlNoYXJwIHRhcCDCtyBqYW1zPC90ZXh0PgogICAgPHRleHQgeD0iODAwIiB5PSIzMDMiPkltcGFjdCDCtyBib3VuY2VzPC90ZXh0PgogIDwvZz4KPC9zdmc+Cg==" alt="Glue slime stretches slowly and tears under a tug. Oobleck flows slowly and jams when tapped. Silicone putty spreads over time and bounces on impact." /></p>
 <p><strong>Three starting points</strong> · <a href="#kitchen--oobleck">Make oobleck with cornstarch and water</a> · <a href="#glue--school-glue-and-borax">Make classic glue and borax slime</a> · <a href="#commercial--how-the-bouncing-gum-was-made">See how Silly Putty was made</a></p>
@@ -1395,6 +1681,7 @@ const $ = s=>document.querySelector(s), search=$('#search'), hits=$('#hits'), na
 const openMenu=state=>{side.classList.toggle('open',state);toggle.setAttribute('aria-expanded',String(state))}
 toggle.onclick=()=>{openMenu(!side.classList.contains('open'));if(side.classList.contains('open'))search.focus()}
 const articles=[...document.querySelectorAll('article')]
+const sections=[$("#recipes"),...articles]
 const records=[]
 for(const article of articles){
  let record
@@ -1439,16 +1726,186 @@ search.oninput=render
 search.onkeydown=e=>{if(e.key==='Enter')hits.querySelector('a')?.click()}
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){search.value='';render();openMenu(false);search.blur()}
- if(e.key==='/'&&e.target!==search){e.preventDefault();openMenu(true);search.focus()}
+ if(e.key==='/'&&!e.target.matches('input')){e.preventDefault();openMenu(true);search.focus()}
 })
 document.addEventListener('click',e=>{
  if(!side.contains(e.target)||e.target.closest('a'))openMenu(false)
  if(e.target.closest('aside a')){search.value='';render();side.scrollTop=0}
 })
 function track(){
- const current=articles.filter(a=>a.getBoundingClientRect().top<100).pop()||articles[0]
+ const current=sections.filter(a=>a.getBoundingClientRect().top<100).pop()||sections[0]
  for(const a of nav.querySelectorAll('a'))a.setAttribute('aria-current',String(a.hash==='#'+current.id))
 }
 window.addEventListener('scroll',track,{passive:true});track()
+// Include the actual recipe behind each premade base in ingredient searches.
+const baseRecipes = {
+  'white glue slime':'Classic white slime',
+  'clear glue slime':'Clear slime',
+  'thick and glossy slime':'Thick and glossy slime',
+  'fluffy slime':'Fluffy slime',
+  'glitter slime':'Glitter slime'
+}
+const ingredientAliases = {
+  'school glue':'PVA glue',
+  'white school glue':'PVA glue, white glue',
+  'clear school glue':'PVA glue, clear glue',
+  'cornstarch':'corn starch, cornflour, corn flour',
+  'borax':'sodium tetraborate, sodium borate, slime activator',
+  'borate contact lens solution':'contact solution, boric acid, sodium borate, saline, slime activator',
+  'baking soda':'bicarbonate of soda, sodium bicarbonate',
+  'shaving foam':'shaving cream',
+  'soft air-dry clay':'modeling clay, air dry clay, foam clay',
+  'vegetable glycerin':'glycerine, glycerol',
+  'food coloring':'food colouring, dye',
+  'instant snow':'polymer snow, sodium polyacrylate',
+  'unflavored gelatin':'gelatine',
+  'tapioca starch':'tapioca flour',
+  'tiny foam beads':'microbeads',
+  'whole flaxseeds':'flax seeds, linseed'
+}
+const normalize = value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+const table = $('#recipe-table'), nameField = $('#name-filter'), ingredient = $('#ingredient-filter')
+const options = $('#options'), chosen = $('#chosen'), browse = $('#browse'), reset = $('#reset-filters')
+const pins = new Set()
+const recipes = [...table.tBodies[0].rows].map(row=>{
+  const name = row.querySelector('.recipe-name').textContent
+  const buttons = [...row.querySelectorAll('.ingredients button')]
+  const items = new Set(buttons.map(button=>button.textContent))
+  return {row, name, names:normalize(name+' '+row.dataset.aliases), items, buttons}
+})
+for(const recipe of recipes){
+  for(const item of recipe.items){
+    if(!Object.hasOwn(baseRecipes,item))continue
+    const base=recipes.find(r=>r.name===baseRecipes[item])
+    for(const key of base.items)recipe.items.add(key)
+  }
+}
+const vocabulary = [...new Set(recipes.flatMap(recipe=>[...recipe.items]))].sort()
+const searchTerms = new Map(vocabulary.map(item=>[item,' '+normalize(item+' '+(ingredientAliases[item]||''))]))
+const activeFilters = () => pins.size || nameField.value.trim() || ingredient.value.trim()
+let activeOption = -1
+function filterRecipes(returnToTop=true){
+  // A shorter result set might otherwise leave the reader partway through a chapter.
+  if(returnToTop && $('#recipes').getBoundingClientRect().top<0)$('#recipes').scrollIntoView()
+
+  const name = normalize(nameField.value).split(' ').filter(word=>word!=='slime'&&word!=='slimes')
+  const term = normalize(ingredient.value)
+  const typed = item=>!term || searchTerms.get(item).includes(' '+term)
+  const counts = new Map()
+  let visible = 0, includesBase = false
+  for(const recipe of recipes){
+    const matches = name.every(word=>recipe.names.includes(word)) && [...pins].every(pin=>recipe.items.has(pin))
+    recipe.row.hidden = !matches || ![...recipe.items].some(typed)
+    if(matches){
+      for(const item of recipe.items)counts.set(item,(counts.get(item)||0)+1)
+    }
+    if(recipe.row.hidden)continue
+    visible++
+    if(recipe.items.size>recipe.buttons.length)includesBase=true
+    for(const button of recipe.buttons)button.setAttribute('aria-pressed',String(pins.has(button.textContent)))
+  }
+  $('#count').textContent = (activeFilters()?visible+' of ':'')+recipes.length+' recipes'
+  $('#empty-recipes').hidden = visible>0
+  reset.disabled = !activeFilters()
+  $('#base-note').hidden = !includesBase || !(pins.size || term)
+  // Count options against the other filters, so only valid combinations appear.
+  const available = vocabulary.filter(item=>!pins.has(item)&&counts.has(item)&&typed(item))
+  available.sort((a,b)=>Number(b.startsWith(term))-Number(a.startsWith(term)) || counts.get(b)-counts.get(a))
+  options.replaceChildren()
+  for(const [i,item] of available.entries()){
+    const option = document.createElement('div')
+    option.setAttribute('role','option')
+    option.id='ingredient-'+i
+    option.dataset.item=item
+    option.textContent=item
+    const number=document.createElement('span')
+    number.textContent=counts.get(item)
+    option.append(number)
+    options.append(option)
+  }
+  showOptions(false)
+}
+
+function showOptions(open){
+  open = open && options.childElementCount>0
+  options.hidden=!open
+  ingredient.setAttribute('aria-expanded',String(open))
+  browse.setAttribute('aria-expanded',String(open))
+  ingredient.removeAttribute('aria-activedescendant')
+  if(activeOption>=0)options.children[activeOption]?.removeAttribute('aria-selected')
+  activeOption=-1
+  options.scrollTop=0
+}
+function toggleIngredient(item){
+  if(pins.has(item))pins.delete(item)
+  else pins.add(item)
+  ingredient.value=''
+  chosen.replaceChildren()
+  for(const key of pins){
+    const chip=document.createElement('button')
+    chip.type='button'
+    chip.setAttribute('aria-label','Remove '+key)
+    chip.textContent=key
+    const x=document.createElement('span')
+    x.textContent='×'
+    chip.append(x)
+    chip.onclick=()=>toggleIngredient(key)
+    chosen.append(chip)
+  }
+  filterRecipes()
+  ingredient.focus({preventScroll:true})
+}
+nameField.oninput=()=>filterRecipes()
+ingredient.oninput=()=>{filterRecipes();showOptions(true)}
+ingredient.onclick=()=>showOptions(true)
+browse.onclick=()=>{ingredient.focus();showOptions(options.hidden)}
+options.onmousedown=e=>e.preventDefault()
+options.onclick=e=>{
+  const option=e.target.closest('[role=option]')
+  if(option)toggleIngredient(option.dataset.item)
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.ingredient-picker'))showOptions(false)})
+ingredient.onblur=()=>showOptions(false)
+browse.onmousedown=e=>e.preventDefault()
+ingredient.onkeydown=e=>{
+  if(e.key==='Escape'&&!options.hidden){
+    e.preventDefault();e.stopPropagation();showOptions(false)
+  }else if(e.key==='Enter'&&!options.hidden){
+    const option=options.children[activeOption] || [...options.children].find(el=>el.dataset.item===normalize(ingredient.value))
+    if(option)toggleIngredient(option.dataset.item)
+    else showOptions(false)
+  }else if(['ArrowDown','ArrowUp'].includes(e.key)&&options.childElementCount){
+    e.preventDefault()
+    if(options.hidden)showOptions(true)
+    const n=options.childElementCount
+    if(activeOption>=0)options.children[activeOption].removeAttribute('aria-selected')
+    activeOption=e.key==='ArrowDown'?(activeOption+1)%n:activeOption<=0?n-1:activeOption-1
+    const option=options.children[activeOption]
+    option.setAttribute('aria-selected','true')
+    ingredient.setAttribute('aria-activedescendant',option.id)
+    option.scrollIntoView({block:'nearest'})
+  }
+}
+reset.onclick=$('#start-over').onclick=()=>{
+  pins.clear()
+  chosen.replaceChildren()
+  nameField.value=ingredient.value=''
+  filterRecipes()
+  nameField.focus()
+}
+table.tBodies[0].onclick=e=>{
+  const item=e.target.closest('button')
+  if(item)toggleIngredient(item.textContent)
+  else if(!e.target.closest('a')&&!window.getSelection().toString())e.target.closest('tr')?.querySelector('a').click()
+}
+$('#sort-name').onclick=e=>{
+  const th=e.currentTarget.closest('th')
+  const direction=th.getAttribute('aria-sort')==='ascending'?-1:1
+  th.setAttribute('aria-sort',direction===1?'ascending':'descending')
+  const sorted=[...recipes].sort((a,b)=>direction*a.name.localeCompare(b.name))
+  table.tBodies[0].append(...sorted.map(recipe=>recipe.row))
+}
+filterRecipes(false)
+
 </script>
 </body></html>

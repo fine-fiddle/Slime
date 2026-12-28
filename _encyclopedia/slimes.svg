@@ -1,0 +1,20 @@
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="puddle" d="M6 33C6 23 14 22 18 14C23 5 37 6 43 16C47 23 57 23 57 33C57 42 46 46 37 43C29 40 27 46 17 44C8 43 4 38 6 33Z"/>
+    <path id="fold" d="M6 34Q6 26 15 23Q11 17 24 13Q36 12 32 4Q48 9 44 19Q56 21 52 28Q64 38 50 42Q32 47 16 43Q4 42 6 34Z"/>
+    <path id="foam" d="M6 32Q4 23 15 22Q14 11 25 13Q32 4 42 12Q51 12 50 22Q60 25 56 34Q55 45 43 43Q36 49 26 43Q17 46 12 40Q4 40 6 32Z"/>
+    <path id="gum" d="M8 31Q14 22 15 16C20 5 43 6 48 17L55 31Q59 39 49 42Q29 48 14 42Q3 40 8 31Z"/>
+    <g id="shine" stroke="white" stroke-width="3.6" fill="none"><path d="M19 23Q22 15 29 15"/><path d="M15 29h.4"/></g>
+    <g id="classic"><use href="#puddle"/><use href="#shine"/><path fill="none" d="M38 38Q50 40 52 32" opacity=".45"/></g>
+    <g id="jelly"><use href="#gum"/><path d="M12 34Q27 38 51 33" stroke="white" opacity=".5" fill="none"/><use href="#shine"/></g>
+    <g id="clear"><use href="#puddle" fill-opacity=".65"/><use href="#shine"/><g fill="white" stroke-width="1"><circle cx="36" cy="25" r="4"/><circle cx="26" cy="35" r="2"/><circle cx="46" cy="32" r="2"/></g></g>
+    <g id="cloud"><use href="#foam"/><path d="M19 21Q20 16 25 18M30 16Q34 12 38 16M12 31Q12 28 16 28" stroke="white" stroke-width="3.5" fill="none"/></g>
+    <g id="fluffy"><use href="#cloud"/><circle cx="49" cy="7" r="3"/><circle cx="12" cy="12" r="4"/></g>
+    <g id="butter"><use href="#fold"/><path fill="none" d="M15 23Q37 27 44 19M13 35Q36 41 52 28"/><path stroke="white" stroke-width="3" fill="none" d="M21 19L27 18M13 29L23 31"/></g>
+    <g id="swirl"><use href="#fold"/><path fill="none" stroke="white" stroke-width="4" d="M20 22Q36 25 43 18M14 34Q36 40 50 29"/><path fill="none" d="M17 26Q37 30 47 20M29 42Q41 44 54 34" opacity=".5"/></g>
+    <g id="oobleck"><path d="M4 36Q2 29 17 27Q26 23 19 15Q13 4 25 9Q32 13 31 24Q32 28 38 21Q46 15 45 25Q45 29 52 29Q65 32 53 40Q44 45 31 42Q18 47 9 41Q4 40 4 36Z"/><circle cx="40" cy="10" r="4"/><path stroke="#fff" stroke-width="3" d="M24 14L26 20M11 34L18 32"/></g>
+    <g id="crunchy"><use href="#foam"/><g stroke-width="1.4"><circle fill="#ffdde4" cx="20" cy="24" r="5"/><circle fill="#fff5b1" cx="36" cy="17" r="4.5"/><circle fill="#fff" cx="45" cy="31" r="5"/><circle fill="#baf7e0" cx="29" cy="34" r="4"/><circle fill="#efe1ff" cx="15" cy="35" r="2.5"/></g></g>
+    <g id="glitter"><use href="#classic"/><path stroke-width="1.4" fill="#fff7ad" d="M44 3L47 11L54 14L47 17L44 25L41 17L34 14L41 11ZM27 23L29 28L34 30L29 32L27 37L25 32L20 30L25 28Z"/></g>
+    <g id="bubbles"><use href="#clear"/><circle cx="46" cy="10" r="5"/><circle cx="14" cy="10" r="3"/></g>
+  </defs>
+</svg>
